@@ -1,0 +1,6 @@
+# installed when umbriel is part of the install; umbriel-nightly comes from the Terra repository (set up by functions/10-packages.sh)
+umbriel-nightly
+noctalia
+quickshell
+wl-clipboard
+xdg-desktop-portal-gnome

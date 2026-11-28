@@ -1,0 +1,9 @@
+* {
+  bg:        #1F2430;
+  bg-alt:    #34455A;
+  fg:        #CCCAC2;
+  fg-dim:    #8A9199;
+  accent:    #FFCC66;
+  on-accent: #1F2430;
+  urgent:    #FF6666;
+}

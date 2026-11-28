@@ -1,0 +1,323 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+DOTS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export DOTS_ROOT
+# shellcheck source=helper/helper.sh
+source "$DOTS_ROOT/helper/helper.sh"
+
+CRITICAL_STEPS=(prerequisites packages)
+
+usage() {
+  cat <<USAGE
+dots: install and manage these dotfiles. Works from the unzipped folder (no git needed).
+
+Usage: dots [options] [verb] [step ...]
+
+Verbs:
+  (none)                 run every step in order (a full install)
+  init                   copy this folder to ~/.dotfiles and put a 'dots' launcher in ~/.local/bin
+  status                 every tool as ok / differs / missing
+  uninstall TOOL ...     remove only what that tool installed (a backup is kept; names: dots status)
+
+Options:
+  -p, --preset=NAME      install a preset (dots --list-presets)
+  -k, --packages=a,b     install only these packages (dots --list-packages)
+      --wm=i3,niri,umbriel   desktops to set up (default: i3 niri; umbriel works together with niri and Noctalia)
+  -L, --list-packages    every config package that can be installed on its own
+  -P, --list-presets     every preset
+  -l, --list             every install step
+  -s, --skip a,b         skip the given steps
+  -n, --dry-run          print what would run without changing anything
+  -h, --help             this help
+
+Examples:
+  dots --list-packages
+  dots --packages=zsh,nvim
+  dots --preset=pentest
+  dots --preset=wayland --wm=umbriel,niri
+  dots shell starship           (whole steps)
+  dots status
+  dots uninstall yazi
+  dots -n --preset=general
+USAGE
+}
+
+step_name() {
+  local n
+  n="$(basename "$1" .sh)"
+  printf '%s' "${n#[0-9][0-9]-}"
+}
+
+list_steps() {
+  local f
+  for f in "$DOTS_ROOT"/functions/[0-9][0-9]-*.sh; do
+    printf '  %s\n' "$(step_name "$f")"
+  done
+}
+
+contains() {
+  local needle="$1" x
+  shift
+  for x in "$@"; do [[ "$x" == "$needle" ]] && return 0; done
+  return 1
+}
+
+# presets.conf line for NAME on Linux: name|platform|description|steps|packages|desktops
+preset_line() {
+  awk -F'|' -v n="$1" '!/^#/ && $1==n && $2=="linux" { print; exit }' "$DOTS_ROOT/presets.conf"
+}
+
+list_presets() {
+  printf '%s%-10s %s%s\n' "$C_BOLD" PRESET DESCRIPTION "$C_RESET"
+  awk -F'|' -v on="$C_MAGENTA$C_BOLD" -v off="$C_RESET" '!/^#/ && $2=="linux" { printf "%s%-10s%s %s\n", on, $1, off, $3 }' "$DOTS_ROOT/presets.conf"
+  printf '\nUse: %sdots --preset=NAME%s   (Windows presets: dots.cmd --list-presets)\n' "$C_CYAN" "$C_RESET"
+}
+
+do_init() {
+  local dest="${DOTS_HOME:-$HOME/.dotfiles}" launcher="$HOME/.local/bin/dots"
+  log_step "Init"
+  if [[ "$DOTS_ROOT" == "$dest" ]]; then
+    log_info "already running from $dest"
+  else
+    backup_path "$dest"
+    if ! is_dry; then
+      mkdir -p "$dest"
+      (cd "$DOTS_ROOT" && tar --exclude=./.git --exclude='*.zip' -cf - .) | (cd "$dest" && tar -xf -)
+    fi
+    log_ok "copied the repo to $dest"
+  fi
+  if ! is_dry; then
+    mkdir -p "$(dirname "$launcher")"
+    printf '#!/bin/sh\nexec "%s/dots" "$@"\n' "$dest" >"$launcher"
+    chmod +x "$launcher"
+  fi
+  log_ok "launcher: $launcher"
+  case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) log_warn "$HOME/.local/bin is not in PATH yet; open a new shell after the install" ;; esac
+  log_info "from now on: dots --list-packages, dots --packages=zsh,nvim, dots --preset=general"
+}
+
+orig_args=("$@")
+only=()
+skip=()
+pkgs=()
+preset=""
+wms=""
+mode=install
+while (($#)); do
+  case "$1" in
+    -l | --list)
+      list_steps
+      exit 0
+      ;;
+    -L | --list-packages) mode=list-packages ;;
+    -P | --list-presets) mode=list-presets ;;
+    -n | --dry-run) DOTS_DRY_RUN=1 ;;
+    -p | --preset)
+      shift
+      [[ $# -gt 0 ]] || die "--preset needs a name"
+      preset="$1"
+      ;;
+    --preset=*) preset="${1#*=}" ;;
+    -k | --packages)
+      shift
+      [[ $# -gt 0 ]] || die "--packages needs a list"
+      IFS=',' read -r -a more <<<"$1"
+      pkgs+=("${more[@]}")
+      ;;
+    --packages=*)
+      IFS=',' read -r -a more <<<"${1#*=}"
+      pkgs+=("${more[@]}")
+      ;;
+    --wm)
+      shift
+      [[ $# -gt 0 ]] || die "--wm needs a list"
+      wms="$1"
+      ;;
+    --wm=*) wms="${1#*=}" ;;
+    -s | --skip)
+      shift
+      [[ $# -gt 0 ]] || die "--skip needs a value"
+      IFS=',' read -r -a more <<<"$1"
+      skip+=("${more[@]}")
+      ;;
+    --skip=*)
+      IFS=',' read -r -a more <<<"${1#*=}"
+      skip+=("${more[@]}")
+      ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -*) die "unknown option: $1 (see dots --help)" ;;
+    status) mode=status ;;
+    uninstall) mode=uninstall ;;
+    init) mode=init ;;
+    *) only+=("$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')") ;;
+  esac
+  shift
+done
+export DOTS_DRY_RUN
+
+# shellcheck source=helper/packages.sh
+source "$DOTS_ROOT/helper/packages.sh"
+
+if [[ "$mode" == list-packages ]]; then
+  list_packages
+  exit 0
+fi
+if [[ "$mode" == list-presets ]]; then
+  list_presets
+  exit 0
+fi
+if [[ "$mode" == init ]]; then
+  do_init
+  exit 0
+fi
+if [[ "$mode" == status ]]; then
+  items_status
+  exit $?
+fi
+if [[ "$mode" == uninstall ]]; then
+  require_user
+  ((${#only[@]})) || die "uninstall needs a tool name (see dots status)"
+  for t in "${only[@]}"; do item_known "$t" || die "unknown tool '$t' (see dots status)"; done
+  for t in "${only[@]}"; do item_uninstall "$t"; done
+  exit 0
+fi
+
+# a preset expands to steps + packages + desktops; options given on the command line add to it
+run_all=0
+if [[ -n "$preset" ]]; then
+  line="$(preset_line "$preset")"
+  [[ -n "$line" ]] || die "unknown preset '$preset' (see dots --list-presets)"
+  IFS='|' read -r _ _ _ p_steps p_pkgs p_wms <<<"$line"
+  if [[ "$p_steps" == all ]]; then
+    run_all=1
+  elif [[ "$p_steps" != - ]]; then
+    IFS=',' read -r -a more <<<"$p_steps"
+    only+=("${more[@]}")
+  fi
+  if [[ "$p_pkgs" != - ]]; then
+    IFS=',' read -r -a more <<<"$p_pkgs"
+    pkgs+=("${more[@]}")
+  fi
+  if [[ -z "$wms" && "$p_wms" != - ]]; then wms="$p_wms"; fi
+  [[ -z "$wms" && "$p_wms" == - && "$run_all" == 0 ]] && wms=none
+fi
+
+# the desktops for this run (wm_has and the wm step read DOTS_WMS)
+if [[ -n "$wms" ]]; then
+  wms="${wms//,/ }"
+  for w in $wms; do
+    case "$w" in i3 | niri | umbriel | none) ;; *) die "unknown desktop '$w' (i3, niri, umbriel, none)" ;; esac
+  done
+  export DOTS_WMS="$wms"
+fi
+
+for pk in "${pkgs[@]}"; do
+  pkg_exists "$pk" || die "unknown package '$pk' (see dots --list-packages)"
+done
+# whole steps always start with the prerequisites when a selection is made
+if ((${#pkgs[@]})) && ! ((run_all)); then only=(prerequisites "${only[@]}"); fi
+if ((run_all)); then only=(); fi
+
+require_user
+detect_platform
+
+# no sleep or idle suspend while installing, and nothing may stop to ask a question
+if ! is_dry && [[ -z "${DOTS_INHIBITED:-}" ]] && has systemd-inhibit && systemd-inhibit --what=sleep true >/dev/null 2>&1; then
+  export DOTS_INHIBITED=1
+  exec systemd-inhibit --what=sleep:idle --who=dotfiles --why="installing dotfiles" "$DOTS_ROOT/dots" "${orig_args[@]}"
+fi
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a APT_LISTCHANGES_FRONTEND=none GIT_TERMINAL_PROMPT=0
+
+if [[ ! -t 0 ]] && ! is_dry; then
+  die "stdin is not a terminal; run dots from an interactive shell."
+fi
+
+log_step "Platform"
+log_info "distro:   $DOTS_DISTRO (id=$DOTS_OS_ID ${DOTS_OS_VERSION_ID})"
+log_info "family:   $DOTS_FAMILY"
+log_info "desktop:  $DOTS_WMS (main: $DOTS_WM)"
+log_info "packages: $DOTS_PKG_FILE"
+log_info "backups:  $DOTS_BACKUP_DIR"
+if ((${#only[@]} == 0)) && [[ -z "$preset" ]]; then
+  if [[ "$DOTS_DISTRO" == kali ]]; then
+    log_info "profile:  full install for this repo, with the pentest toolkit (Kali)"
+  else
+    log_info "profile:  full install for this repo (dev, desktop, apps); the pentest toolkit is Kali-only"
+  fi
+fi
+is_dry && log_warn "dry-run: nothing will be changed"
+
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
+if ! is_dry; then
+  mkdir -p "$LOG_DIR"
+  LOG_FILE="$LOG_DIR/install-$(date +%Y%m%d-%H%M%S).log"
+  exec > >(tee -a "$LOG_FILE") 2>&1
+  log_info "log:      $LOG_FILE"
+
+  if has sudo && ((EUID != 0)); then
+    log_info "requesting sudo (once)"
+    sudo -v
+    (while true; do
+      sudo -n true
+      sleep 50
+      kill -0 "$$" 2>/dev/null || exit
+    done) &
+    SUDO_KEEPALIVE_PID=$!
+    trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
+  fi
+fi
+
+mapfile -t all_steps < <(compgen -G "$DOTS_ROOT/functions/[0-9][0-9]-*.sh" | sort)
+((${#all_steps[@]})) || die "no steps found in $DOTS_ROOT/functions"
+
+if ((${#only[@]})); then
+  known=()
+  for f in "${all_steps[@]}"; do known+=("$(step_name "$f")"); done
+  for o in "${only[@]}"; do
+    contains "$o" "${known[@]}" || die "unknown step '$o' (see ./install.sh --list)"
+  done
+fi
+
+failed=()
+for f in "${all_steps[@]}"; do
+  name="$(step_name "$f")"
+  if ((${#only[@]})) && ! contains "$name" "${only[@]}"; then continue; fi
+  if ((${#skip[@]})) && contains "$name" "${skip[@]}"; then
+    log_info "skipping $name"
+    continue
+  fi
+
+  if bash "$f"; then
+    :
+  else
+    log_err "step failed: $name"
+    failed+=("$name")
+    if contains "$name" "${CRITICAL_STEPS[@]}"; then
+      die "critical step '$name' failed, aborting"
+    fi
+  fi
+done
+
+if ((${#pkgs[@]})) && ! ((run_all)); then
+  DOTS_STEPS_FILE="$(mktemp)"
+  export DOTS_STEPS_FILE
+  for pk in "${pkgs[@]}"; do
+    if ! (pkg_install_one "$pk"); then
+      log_err "package failed: $pk"
+      failed+=("pkg:$pk")
+    fi
+  done
+  rm -f "$DOTS_STEPS_FILE"
+fi
+
+log_step "Summary"
+if ((${#failed[@]})); then
+  log_warn "failed: ${failed[*]}"
+  exit 1
+fi
+log_ok "all steps completed"
+log_info "log out and back in (or reboot) to pick up the new shell and session"

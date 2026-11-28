@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Polybar module: total network speed in compact form, e.g. "UP 3m DOWN 95k" (k/m = KB/s, MB/s), updated every second.
+UP=$''; DOWN=$''
+read_bytes() { awk 'NR>2 && $1 !~ /^(lo|docker|veth|br-|virbr)/ {rx+=$2; tx+=$10} END {print rx+0, tx+0}' /proc/net/dev; }
+fmt() {
+  local b=$1
+  if ((b >= 1048576)); then printf '%dm' $((b / 1048576))
+  elif ((b >= 1024)); then printf '%dk' $((b / 1024))
+  else printf '%db' "$b"; fi
+}
+read -r rx0 tx0 < <(read_bytes)
+while sleep 1; do
+  read -r rx1 tx1 < <(read_bytes)
+  printf '%s%s %s%s\n' "$UP" "$(fmt $((tx1 - tx0)))" "$DOWN" "$(fmt $((rx1 - rx0)))"
+  rx0=$rx1; tx0=$tx1
+done

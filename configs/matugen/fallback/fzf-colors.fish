@@ -1,0 +1,1 @@
+set -gx FZF_DEFAULT_OPTS "$FZF_DEFAULT_OPTS --color=bg+:#34455A,bg:#1F2430,spinner:#DFBFFF,hl:#FFCC66,fg:#CCCAC2,header:#FFCC66,info:#5CCFE6,pointer:#FFCC66,marker:#DFBFFF,fg+:#CCCAC2,prompt:#FFCC66,hl+:#FFCC66,border:#2D3445"

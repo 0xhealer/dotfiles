@@ -1,0 +1,19 @@
+# Default for every C/C++ project under ~ (clang-format searches parent dirs). A project's own .clang-format wins.
+# clangd (nvim format-on-save) reads this too. Include order is NOT done here: nvim's include_formatter does it.
+BasedOnStyle: LLVM
+IndentWidth: 2
+ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+PointerAlignment: Left
+SortIncludes: Never # include order is handled by nvim/lua/tools/include_formatter.lua
+IncludeBlocks: Preserve
+IncludeCategories:
+  - Regex: '^"'          # own headers first
+    Priority: 1
+  - Regex: '^<[a-z_]+>$' # C++ standard library (<vector>)
+    Priority: 3
+  - Regex: '^<.*\.h>$'   # C headers and system headers (<stdio.h>, <windows.h>)
+    Priority: 2
+  - Regex: '.*'          # third-party
+    Priority: 4

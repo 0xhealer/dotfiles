@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# One switch for the colours of every app.
+#   theme ayu-mirage | wallpaper | toggle | status
+# ayu-mirage (default): fixed palette.
+# wallpaper: colours come from the current wallpaper (matugen on i3, matugen roles + Noctalia on niri).
+# What it drives: Noctalia (niri/sway), the matugen templates (i3, polybar, rofi, kitty, ghostty, dunst, dmenu, GTK, Qt,
+# btop, fzf, KDE) via wallpaper-set, and Neovim, Starship and the lock colour via theme-extras.
+set -Eeuo pipefail
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+cfg="$HOME/.config/theme"
+modes="ayu-mirage wallpaper"
+
+current() {
+  local m=ayu-mirage
+  [[ -f "$cfg/mode" ]] && m="$(cat "$cfg/mode")"
+  echo "$m"
+}
+
+apply() {
+  local mode="$1" wall
+  mkdir -p "$cfg"
+  printf '%s\n' "$mode" >"$cfg/mode"
+
+  # Noctalia (niri, sway)
+  if command -v noctalia-palette >/dev/null && [[ -f "$HOME/.config/noctalia/dotfiles.toml" ]]; then
+    noctalia-palette "$mode" >/dev/null || echo "theme: noctalia-palette failed" >&2
+  fi
+
+  # i3 desktops: wallpaper-set re-renders the matugen templates (matugen for wallpaper, theme-render otherwise)
+  # and reloads kitty, ghostty and dunst
+  if command -v wallpaper-set >/dev/null && [[ -f "$HOME/.config/i3/config" ]]; then
+    wall="$(cat "$HOME/.cache/dotfiles-wallpaper" 2>/dev/null || true)"
+    wallpaper-set ${wall:+"$wall"} || echo "theme: wallpaper-set failed" >&2
+    return 0 # wallpaper-set already ran theme-extras
+  fi
+
+  # niri only: matugen is still used to get the wallpaper's roles for Neovim and Starship
+  if [[ "$mode" == wallpaper ]] && command -v matugen >/dev/null; then
+    wall="$(cat "$HOME/.cache/dotfiles-wallpaper" 2>/dev/null || true)"
+    [[ -f "$wall" ]] || wall="$(find "$HOME/Pictures/Wallpapers" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | head -n1)"
+    [[ -f "$wall" ]] && matugen image "$wall" -m dark >/dev/null 2>&1 || true
+  fi
+  theme-extras
+}
+
+case "${1:-status}" in
+  ayu-mirage | wallpaper) apply "$1" ;;
+  toggle)
+    # cycle through the modes
+    read -ra list <<<"$modes"
+    cur="$(current)"
+    next="${list[0]}"
+    for i in "${!list[@]}"; do
+      [[ "${list[$i]}" == "$cur" ]] && next="${list[$(((i + 1) % ${#list[@]}))]}"
+    done
+    apply "$next"
+    ;;
+  status) echo "theme: $(current)"; exit 0 ;;
+  *) echo "usage: theme ayu-mirage | wallpaper | toggle | status" >&2; exit 2 ;;
+esac
+echo "theme: $(current)"

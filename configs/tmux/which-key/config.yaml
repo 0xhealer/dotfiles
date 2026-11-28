@@ -1,0 +1,105 @@
+# tmux-which-key menu for the dotfiles tmux workflow.
+command_alias_start_index: 240
+keybindings:
+  prefix_table: Space
+
+title:
+  style: align=centre,bold
+  prefix: tmux
+  prefix_style: "fg=#FFCC66,align=centre,bold"
+
+position:
+  x: R
+  y: P
+
+custom_variables: []
+macros: []
+
+items:
+  - name: Reload config
+    key: r
+    command: "source-file ~/.config/tmux/tmux.conf"
+  - name: +Windows
+    key: w
+    menu:
+      - name: New
+        key: c
+        command: "new-window -c #{pane_current_path}"
+      - name: Next
+        key: n
+        command: next-window
+      - name: Previous
+        key: p
+        command: previous-window
+      - name: Choose
+        key: w
+        command: "choose-tree -Zw"
+      - name: Rename
+        key: T
+        command: 'command-prompt -I "#W" -p "Rename window:" "rename-window %%"'
+      - name: Kill
+        key: X
+        command: 'confirm-before -p "Kill window #W? (y/n)" kill-window'
+  - name: +Panes
+    key: p
+    menu:
+      - name: Left
+        key: h
+        command: select-pane -L
+      - name: Down
+        key: j
+        command: select-pane -D
+      - name: Up
+        key: k
+        command: select-pane -U
+      - name: Right
+        key: l
+        command: select-pane -R
+      - name: Split right
+        key: v
+        command: "split-window -h -c #{pane_current_path}"
+      - name: Split down
+        key: s
+        command: "split-window -v -c #{pane_current_path}"
+      - name: Zoom
+        key: z
+        command: resize-pane -Z
+      - name: Kill
+        key: x
+        command: kill-pane
+      - name: Resize left
+        key: H
+        command: "resize-pane -L 5"
+      - name: Resize down
+        key: J
+        command: "resize-pane -D 5"
+      - name: Resize up
+        key: K
+        command: "resize-pane -U 5"
+      - name: Resize right
+        key: L
+        command: "resize-pane -R 5"
+  - name: +Sessions
+    key: s
+    menu:
+      - name: Choose
+        key: w
+        command: "choose-tree -s"
+      - name: New
+        key: N
+        command: 'command-prompt -p "New session:" "new-session -A -s %%"'
+      - name: Rename
+        key: W
+        command: 'command-prompt -I "#S" -p "Rename session:" "rename-session %%"'
+      - name: Detach
+        key: q
+        command: detach-client
+  - name: Copy mode
+    key: y
+    command: copy-mode
+  - name: Clock
+    key: T
+    command: clock-mode
+  - name: Show keys
+    key: "?"
+    command: "list-keys -N"

@@ -1,0 +1,7 @@
+# installed when umbriel is part of the install (DOTS_WMS contains umbriel); AUR package from the Noctalia project
+aur:umbriel-git
+noctalia
+quickshell
+wl-clipboard
+xdg-desktop-portal-gnome
+fcitx5

@@ -1,0 +1,18 @@
+# Umbriel config. Files are included in this order; later files win.
+# Noctalia (when installed) writes the colours to noctalia.toml; noctalia.default.toml is the Ayu Mirage fallback.
+[include]
+files = [
+  "user/appearance.toml",
+  "user/animation.toml",
+  "user/general.toml",
+  "user/env.toml",
+  "user/input.toml",
+  "user/keybinds.toml",
+  # the monitor layout: dots copies machines/<id>.toml (dots --id=NAME) or default.toml here
+  "machines/active.toml",
+  "user/rules.toml",
+  "user/workspaces.toml",
+]
+
+[include.optional]
+files = ["noctalia.toml"]

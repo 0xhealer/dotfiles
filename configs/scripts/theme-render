@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Render the matugen templates with the fixed Ayu Mirage palette instead of wallpaper colours.
+
+  theme-render                     write every template to its output path from ~/.config/matugen/config.toml
+  theme-render --out DIR NAME  render only the template files NAME... (basenames) into DIR (used to refresh the repo's fallbacks)
+
+wallpaper-set calls this instead of matugen unless ~/.config/matugen/.mode contains "wallpaper".
+"""
+import os
+import re
+import sys
+import tomllib
+
+# Material 3 role -> Ayu Mirage colour
+# Ayu Mirage, the default: navy background, yellow accent, orange keywords, lime strings, lilac numbers
+AYU_MIRAGE = {
+    "primary": "#FFCC66", "on_primary": "#1F2430", "primary_container": "#34455A",
+    "on_primary_container": "#FFCD66", "primary_fixed": "#FFCC66", "inverse_primary": "#FFA659",
+    "secondary": "#5CCFE6", "on_secondary_container": "#5CCFE6",
+    "tertiary": "#DFBFFF", "on_tertiary_container": "#DFBFFF", "tertiary_fixed": "#DFBFFF",
+    "tertiary_fixed_dim": "#DFBFFF",
+    "error": "#FF6666", "on_error": "#1F2430", "on_error_container": "#FF6666",
+    "surface": "#1F2430", "on_surface": "#CCCAC2", "on_surface_variant": "#8A9199",
+    "surface_container_lowest": "#171B24", "surface_container_low": "#1F2430",
+    "surface_container": "#242936", "surface_container_high": "#2D3445",
+    "surface_container_highest": "#34455A",
+    "outline": "#6E7C8F", "outline_variant": "#2D3445", "scrim": "#000000",
+}
+ROLES = AYU_MIRAGE
+TOKEN = re.compile(r"\{\{\s*colors\.(\w+)\.default\.(hex_stripped|hex|red|green|blue)\s*\}\}")
+
+
+def sub(m):
+    role, kind = m.groups()
+    hexv = ROLES.get(role)
+    if hexv is None:
+        sys.exit(f"theme-render: no Ayu Mirage colour for role '{role}'")
+    h = hexv.lstrip("#")
+    if kind == "hex":
+        return "#" + h
+    if kind == "hex_stripped":
+        return h
+    return str(int(h[{"red": 0, "green": 2, "blue": 4}[kind]:][:2], 16))
+
+
+def render(src, dst):
+    text = open(src).read()
+    if "{%" in text:
+        sys.exit(f"theme-render: {src} uses matugen control blocks, not supported")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, "w") as f:
+        f.write(TOKEN.sub(sub, text))
+
+
+def main():
+    args = sys.argv[1:]
+    if args[:1] == ["--out"]:
+        out, names = args[1], args[2:]
+        tdir = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "matugen", "templates")
+        for n in names:
+            render(os.path.join(tdir, n), os.path.join(out, n))
+        return
+    cfg = os.path.expanduser("~/.config/matugen/config.toml")
+    with open(cfg, "rb") as f:
+        templates = tomllib.load(f).get("templates", {})
+    for t in templates.values():
+        src, dst = os.path.expanduser(t["input_path"]), os.path.expanduser(t["output_path"])
+        if os.path.exists(src):
+            render(src, dst)
+
+
+main()

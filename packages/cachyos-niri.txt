@@ -1,0 +1,7 @@
+# installed when niri is part of the install (CachyOS and Fedora; DOTS_WMS="i3" skips it)
+niri
+xwayland-satellite
+wl-clipboard
+xdg-desktop-portal-gnome
+noctalia
+quickshell

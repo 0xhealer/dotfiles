@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Mod+b: Brave if installed, otherwise any browser that is. Always exits 0 so i3 never shows its error bar.
+for b in brave-browser brave brave-bin chromium google-chrome-stable firefox-esr; do
+  command -v "$b" >/dev/null 2>&1 && exec "$b" "$@"
+done
+command -v notify-send >/dev/null 2>&1 && notify-send "Browser" "No browser installed (Brave is installed by ./install.sh brave)"
+exit 0

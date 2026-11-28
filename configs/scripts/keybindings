@@ -1,0 +1,219 @@
+#!/usr/bin/env bash
+# keybindings: show the keybindings of every app in this setup, read from the live configs (never stale).
+#   keybindings            all apps
+#   keybindings niri       one app (names: keybindings --list)
+#   keybindings tmux nvim  several apps
+#   keybindings -m [app]   markdown (this is how KEYBINDINGS.md is generated)
+#   keybindings -g TEXT    only lines matching TEXT (case-insensitive)
+#   keybindings -r DIR     read configs from DIR (the repo's configs/ folder) instead of ~/.config
+set -u
+
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
+REPO=""
+MD=0
+GREP=""
+APPS=(niri umbriel i3 tmux nvim vscode kitty ghostty yazi zsh notes)
+
+usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; }
+
+# first existing path: the repo copy (with -r) or the deployed one
+pick() {
+  local rel_repo="$1" rel_cfg="$2"
+  if [[ -n "$REPO" ]]; then
+    [[ -e "$REPO/$rel_repo" ]] && printf '%s' "$REPO/$rel_repo"
+  else
+    [[ -e "$CFG/$rel_cfg" ]] && printf '%s' "$CFG/$rel_cfg"
+  fi
+}
+
+# each parser prints "keys<TAB>action"
+kb_niri() {
+  local f; f="$(pick niri/config.kdl niri/config.kdl)" || true
+  [[ -n "$f" ]] || return 1
+  awk '
+    /^binds[ ]*\{/ { in_b=1; next }
+    in_b && /^\}/ { in_b=0 }
+    in_b && /^[ \t]+[A-Za-z0-9_]/ && /\{/ {
+      line=$0; sub(/^[ \t]+/, "", line)
+      key=line; sub(/[ \t].*/, "", key)
+      title=""
+      if (match(line, /hotkey-overlay-title="[^"]*"/)) { title=substr(line, RSTART+21, RLENGTH-22) }
+      body=line; sub(/^[^{]*\{[ \t]*/, "", body); sub(/[ \t]*;?[ \t]*\}[ \t]*$/, "", body)
+      gsub(/\\"/, "", body)
+      if (title != "") body=title " (" body ")"
+      if (length(body) > 90) body=substr(body, 1, 87) "..."
+      print key "\t" body
+    }' "$f"
+}
+
+kb_umbriel() {
+  local f; f="$(pick umbriel/user/keybinds.toml umbriel/user/keybinds.toml)" || true
+  [[ -n "$f" ]] || return 1
+  awk '
+    /^"[^"]+"[ \t]*=/ {
+      key=$0; sub(/^"/, "", key); sub(/".*/, "", key)
+      act=$0; sub(/^"[^"]+"[ \t]*=[ \t]*/, "", act)
+      if (act ~ /^\{/) { sub(/^\{[ \t]*action[ \t]*=[ \t]*"/, "", act); sub(/".*/, "", act) } else { gsub(/"/, "", act) }
+      if (length(act) > 90) act=substr(act, 1, 87) "..."
+      print key "\t" act
+    }' "$f"
+}
+
+kb_i3() {
+  local f; f="$(pick i3/config i3/config)" || true
+  [[ -n "$f" ]] || return 1
+  awk '
+    /^[ \t]*set[ \t]+\$/ { v=$2; val=$0; sub(/^[ \t]*set[ \t]+\$[^ \t]+[ \t]+/, "", val); vars[v]=val; next }
+    /^[ \t]*bindsym[ \t]/ {
+      line=$0; sub(/^[ \t]*bindsym[ \t]+/, "", line)
+      while (line ~ /^--[a-z-]+[ \t]/) sub(/^--[a-z-]+[ \t]+/, "", line)
+      key=line; sub(/[ \t].*/, "", key); act=line; sub(/^[^ \t]+[ \t]+/, "", act)
+      sub(/^exec[ \t]+/, "", act); sub(/^--no-startup-id[ \t]+/, "", act)
+      for (v in vars) { gsub("\\" v, vars[v], key); gsub("\\" v, vars[v], act) }
+      gsub(/\$mod/, "Super", key); gsub(/Mod4/, "Super", key); gsub(/Mod1/, "Alt", key)
+      if (length(act) > 90) act=substr(act, 1, 87) "..."
+      print key "\t" act
+    }' "$f"
+}
+
+kb_tmux() {
+  local f; f="$(pick tmux/tmux.conf tmux/tmux.conf)" || true
+  [[ -n "$f" ]] || return 1
+  awk '
+    /^bind(-key)?[ \t]/ {
+      n=split($0, w, /[ \t]+/); i=2; table="prefix"; root=0
+      while (i<=n && w[i] ~ /^-[A-Za-z]+$/) {
+        if (w[i]=="-T") { table=w[i+1]; i+=2; continue }
+        if (w[i]=="-n") { root=1 }
+        i++
+      }
+      key=w[i]; act=""
+      for (j=i+1; j<=n; j++) act=act (act==""?"":" ") w[j]
+      if (root) pre=""; else if (table=="prefix") pre="prefix "; else pre="[" table "] "
+      sub(/^M-/, "Alt+", key); sub(/^C-/, "Ctrl+", key)
+      if (length(act) > 80) act=substr(act, 1, 77) "..."
+      print pre key "\t" act
+    }' "$f"
+}
+
+kb_nvim() {
+  local d; d="$(pick nvim nvim)" || true
+  [[ -n "$d" ]] || return 1
+  grep -rhE "keymap\.set|map\(|nmap\(|vmap\(" "$d" --include='*.lua' 2>/dev/null |
+    sed -nE "s/.*\(([^,]*,[[:space:]]*)?['\"]([^'\"]+)['\"],.*desc[[:space:]]*=[[:space:]]*['\"]([^'\"]+)['\"].*/\2\t\3/p" |
+    sed -E 's/<leader>/Space /g; s/<[Cc]-([^>]+)>/Ctrl+\1/g; s/<[AaMm]-([^>]+)>/Alt+\1/g; s/<[Ss]-([^>]+)>/Shift+\1/g; s/<CR>/Enter/g; s/<Esc>/Esc/g' |
+    sort -u | cut -c1-120
+}
+
+kb_vscode() {
+  local f
+  if [[ -n "$REPO" ]]; then f="$REPO/vscode/keybindings.json"; else f="$CFG/Code/User/keybindings.json"; fi
+  [[ -f "$f" ]] || return 1
+  awk '
+    /"key"[ \t]*:/ { k=$0; sub(/.*"key"[ \t]*:[ \t]*"/, "", k); sub(/".*/, "", k) }
+    /"command"[ \t]*:/ { c=$0; sub(/.*"command"[ \t]*:[ \t]*"/, "", c); sub(/".*/, "", c); print k "\t" c }' "$f"
+}
+
+kb_kitty() {
+  local f; f="$(pick kitty/kitty.conf kitty/kitty.conf)" || true
+  [[ -n "$f" ]] || return 1
+  sed -nE 's/^map[[:space:]]+([^[:space:]]+)[[:space:]]+(.*)$/\1\t\2/p' "$f"
+}
+
+kb_ghostty() {
+  local f; f="$(pick ghostty/config ghostty/config)" || true
+  [[ -n "$f" ]] || return 1
+  sed -nE 's/^keybind[[:space:]]*=[[:space:]]*([^=]+)=(.*)$/\1\t\2/p' "$f"
+}
+
+kb_yazi() {
+  local f; f="$(pick yazi/keymap.toml yazi/keymap.toml)" || true
+  [[ -n "$f" ]] || return 1
+  awk '
+    /^[ \t]*on[ \t]*=/ { on=$0; sub(/^[^=]*=[ \t]*/, "", on); gsub(/[\[\]" ]/, "", on); gsub(/,/, " ", on) }
+    /^[ \t]*desc[ \t]*=/ { d=$0; sub(/^[^=]*=[ \t]*"/, "", d); sub(/".*/, "", d); if (on != "") print on "\t" d; on="" }' "$f"
+}
+
+kb_zsh() {
+  local f; f="$(pick zsh/keybinds.zsh zsh/keybinds.zsh)" || true
+  [[ -n "$f" ]] || return 1
+  sed -nE "s/^bindkey[[:space:]]+(-[a-z]+[[:space:]]+)?['\"]?([^'\" ]+)['\"]?[[:space:]]+(.*)$/\2\t\3/p" "$f"
+}
+
+# curated: things no config file states
+kb_notes() {
+  cat <<'NOTES'
+tmux prefix	Ctrl+a
+tmux prefix Space	which-key menu: every tmux action by letter
+yazi ?	every yazi key (built in)
+F5 / <leader>pr (nvim, emacs)	competitive programming: compile and run on <name>.in
+F6 / <leader>pt	test all <name>[.N].in against .out
+F7 / <leader>pi	open <name>.in / <name>.out
+<leader>pn / M-x cp-template	insert the template
+nvim Ctrl+B / Ctrl+I (markdown)	bold / italic: selection, word, or insert mode; again to remove
+nvim <leader>? / <leader>fk / :Keys	search every nvim keybinding (Telescope)
+niri Mod+Shift+/	hotkey overlay
+umbriel Mod+Shift+C	cheatsheet
+NOTES
+}
+
+title_of() {
+  case "$1" in
+    niri) echo "niri (Mod = Super)" ;;
+    umbriel) echo "Umbriel (Mod = Super)" ;;
+    i3) echo "i3 (Super)" ;;
+    tmux) echo "tmux (prefix is Ctrl+a)" ;;
+    nvim) echo "Neovim (with a description in the config)" ;;
+    vscode) echo "VS Code" ;;
+    notes) echo "Notes and workflows" ;;
+    *) echo "$1" ;;
+  esac
+}
+
+render() {
+  local app="$1" data
+  data="$(kb_"$app" 2>/dev/null)" || data=""
+  [[ -n "$GREP" ]] && data="$(printf '%s\n' "$data" | grep -i -- "$GREP")"
+  [[ -n "$data" ]] || return 0
+  if ((MD)); then
+    printf '\n## %s\n\n| Keys | Action |\n| --- | --- |\n' "$(title_of "$app")"
+    printf '%s\n' "$data" | awk -F'\t' '{ gsub(/\|/, "\\|", $2); printf "| `%s` | %s |\n", $1, $2 }'
+  else
+    local b="" r=""
+    [[ -t 1 ]] && { b="$(tput bold 2>/dev/null)$(tput setaf 3 2>/dev/null)"; r="$(tput sgr0 2>/dev/null)"; }
+    printf '\n%s== %s ==%s\n' "$b" "$(title_of "$app")" "$r"
+    local k="" o=""
+    [[ -t 1 ]] && { k="$(tput setaf 6 2>/dev/null)"; o="$(tput sgr0 2>/dev/null)"; }
+    printf '%s\n' "$data" | awk -F'\t' -v k="$k" -v o="$o" '{ printf "  %s%-30s%s %s\n", k, $1, o, $2 }'
+  fi
+}
+
+want=()
+while (($#)); do
+  case "$1" in
+    -h | --help) usage; exit 0 ;;
+    -l | --list) printf '%s\n' "${APPS[@]}"; exit 0 ;;
+    -m | --markdown) MD=1 ;;
+    -g | --grep) shift; GREP="${1:-}" ;;
+    -r | --repo) shift; REPO="${1:-}" ;;
+    -*) echo "keybindings: unknown option $1" >&2; exit 2 ;;
+    *) want+=("$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')") ;;
+  esac
+  shift
+done
+((${#want[@]})) || want=("${APPS[@]}")
+for a in "${want[@]}"; do
+  ok=0; for x in "${APPS[@]}"; do [[ "$x" == "$a" ]] && ok=1; done
+  ((ok)) || { echo "keybindings: unknown app '$a' (try: keybindings --list)" >&2; exit 2; }
+done
+
+out() {
+  ((MD)) && printf '# Keybindings\n\nGenerated from the configs by `keybindings -m -r configs`; the same data is what `keybindings [app]` prints on your machine.\n'
+  local a
+  for a in "${want[@]}"; do render "$a"; done
+}
+if [[ -t 1 && $MD -eq 0 ]] && command -v less >/dev/null && [[ ${#want[@]} -gt 1 ]]; then
+  out | less -FRX
+else
+  out
+fi

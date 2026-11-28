@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Polybar module: workspaces 1-10, always all shown (10 fixed workspaces), updated on i3 events.
+Focused = primary colour + underline, occupied = foreground, empty = disabled, urgent = alert. Click to switch."""
+import json, os, re, subprocess, sys
+
+def colors():
+    c = {"primary": "#268BD3", "foreground": "#9EABAC", "disabled": "#839395", "alert": "#DB302D"}
+    path = os.path.expanduser("~/.config/matugen/generated/polybar-colors.ini")
+    try:
+        for line in open(path):
+            m = re.match(r"\s*(\w[\w-]*)\s*=\s*(#[0-9A-Fa-f]{6,8})", line)
+            if m:
+                c[m.group(1)] = m.group(2)
+    except OSError:
+        pass
+    return c
+
+def render():
+    c = colors()
+    try:
+        data = json.loads(subprocess.check_output(["i3-msg", "-t", "get_workspaces"]))
+    except Exception:
+        return
+    state = {}
+    for w in data:
+        m = re.match(r"(\d+)", w["name"])
+        if m:
+            state[int(m.group(1))] = w
+    out = []
+    for n in range(1, 11):
+        w = state.get(n)
+        if w is None:
+            col, pre, post = c["disabled"], "", ""
+        elif w["urgent"]:
+            col, pre, post = c["alert"], "", ""
+        elif w["focused"] or w["visible"]:
+            col, pre, post = c["primary"], "%{u" + c["primary"] + "}%{+u}", "%{-u}"
+        else:
+            col, pre, post = c["foreground"], "", ""
+        name = w["name"] if w else str(n)
+        out.append("%{A1:i3-msg -q workspace " + name + ":}" + pre + "%{F" + col + "} " + str(n) + " %{F-}" + post + "%{A}")
+    print("".join(out), flush=True)
+
+render()
+p = subprocess.Popen(["i3-msg", "-t", "subscribe", "-m", '["workspace","window"]'], stdout=subprocess.PIPE, text=True)
+for _ in p.stdout:
+    render()

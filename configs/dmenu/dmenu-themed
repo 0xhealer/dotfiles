@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+rc="${XDG_CONFIG_HOME:-$HOME/.config}/matugen/generated/dmenurc"
+# shellcheck disable=SC1090
+[[ -r $rc ]] && . "$rc"
+exec dmenu_run -b \
+  -fn "${DMENU_FONT:-Maple Mono NF:size=10}" \
+  -nb "${DMENU_NB:-#17191B}" -nf "${DMENU_NF:-#D2D0CB}" \
+  -sb "${DMENU_SB:-#B3A6BC}" -sf "${DMENU_SF:-#17191B}" "$@"
