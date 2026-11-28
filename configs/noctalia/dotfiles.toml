@@ -2,7 +2,7 @@
 font_family = "Maple Mono NF"
 settings_window_translucent = true
 shared_gl_context = true
-time_format = "{:%H:%M}"
+time_format = "{:%-I:%M}"
 screen_time_enabled = true
 telemetry_enabled = false
 
@@ -29,26 +29,78 @@ order = [ "default" ]
     [bar.default]
     enabled = true
     position = "top"
-    thickness = 34
-    radius = 12
-    background_opacity = 1.0
+    background_opacity = 0.64
+    border = "#707A8C"
+    border_width = 0.5
     compositor_blur = false
-    concave_edge_corners = true
+    concave_edge_corners = false
     reserve_space = true
     font_family = "Maple Mono NF"
-    start = [ "launcher", "workspaces", "tray" ]
-    center = [ "clock" ]
-    margin_ends = 100
-    end = [
-        "media",
-        "notifications",
-        "network",
-        "bluetooth",
-        "volume",
-        "battery",
-        "control-center",
-        "session"
-    ]
+    margin_edge = 10
+    margin_ends = "22%"
+    padding = 5
+    radius = 18
+    show_on_workspace_switch = false
+    start = [ "control-center", "group:g1", "active_window" ]
+    center = [ "group:g4" ]
+    end = [ "group:g3", "group:g2", "session" ]
+
+        [[bar.default.capsule_group]]
+        id = "g1"
+        members = [ "clock", "date" ]
+        enabled = true
+        fill = "surface_container"
+        border = "surface_container_highest"
+        border_width = 1.0
+        opacity = 0.5
+        padding = 9.0
+
+        [[bar.default.capsule_group]]
+        id = "g4"
+        members = [ "workspaces", "media" ]
+        enabled = true
+        fill = "surface_container"
+        border = "surface_container_highest"
+        border_width = 1.0
+        opacity = 0.5
+        padding = 6.0
+
+        [[bar.default.capsule_group]]
+        id = "g3"
+        members = [ "cpu", "temp" ]
+        enabled = true
+        fill = "surface_container"
+        foreground = "secondary"
+        opacity = 0.0
+        padding = 3.0
+        widget_spacing = 3
+
+        [[bar.default.capsule_group]]
+        id = "g2"
+        members = [ "tray", "notifications", "clipboard", "network", "bluetooth", "output_volume", "battery" ]
+        enabled = true
+        fill = "surface_container"
+        border = "surface_container_highest"
+        border_width = 1.0
+        opacity = 0.5
+        padding = 9.0
+
+[control_center]
+show_session_button = false
+show_shortcut_labels = false
+sidebar_section = "none"
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
 
 [dock]
 enabled = false
@@ -83,8 +135,59 @@ enable_ddcutil = true
 sync_all_monitors = true
 
 [widget.clock]
-format = "{:%H:%M %a, %b %d}"
+color = "primary"
+format = "{:%-I:%M}"
 type = "clock"
+
+[widget.date]
+color = "on_surface"
+
+[widget.control-center]
+capsule = true
+capsule_opacity = 0.5
+glyph = "rocket"
+
+[widget.active_window]
+color = "secondary"
+display = "text_only"
+max_length = 172
+title_scroll = "on_hover"
+
+[widget.workspaces]
+capsule = false
+empty_color = "outline_variant"
+show_icons = false
+show_labels = true
+style = "focus_hint"
+
+[widget.cpu]
+display = "text"
+stat = "cpu_temp"
+visualization = "none"
+
+[widget.temp]
+display = "text"
+stat = "gpu_temp"
+visualization = "none"
+
+[widget.battery]
+display_mode = "graphic"
+scale = 0.8
+
+[widget.network]
+show_label = false
+
+[widget.output_volume]
+peek = true
+
+[widget.tray]
+drawer = true
+
+[widget.session]
+capsule = true
+capsule_border = "surface_container_highest"
+capsule_opacity = 0.5
+icon_color = "error"
 
 [widget.media]
 art_size = 16.0
