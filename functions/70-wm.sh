@@ -200,6 +200,13 @@ setup_umbriel() {
   copy_config "$machine" "$HOME/.config/umbriel/machines/active.toml"
   [[ -f "$HOME/.config/umbriel/noctalia.toml" ]] || { is_dry || cp "$c/umbriel/noctalia.default.toml" "$HOME/.config/umbriel/noctalia.toml"; }
   setup_noctalia
+  # In a VM the virtual GPU often cannot allocate buffers with modifiers (gbm_bo_create failed, black screen)
+  if systemd-detect-virt -q 2>/dev/null; then
+    log_info "virtual machine: adding the wlroots workarounds to ~/.config/umbriel/vm.toml"
+    is_dry || printf '[environment]\nWLR_DRM_NO_MODIFIERS = "1"\nWLR_RENDERER_ALLOW_SOFTWARE = "1"\n' >"$HOME/.config/umbriel/vm.toml"
+  else
+    is_dry || rm -f "$HOME/.config/umbriel/vm.toml"
+  fi
   if has umbriel; then
     umbriel config validate >/dev/null 2>&1 || log_warn "umbriel rejected the config: run 'umbriel config validate'"
   fi
