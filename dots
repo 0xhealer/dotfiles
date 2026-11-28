@@ -23,7 +23,7 @@ Verbs:
 Options:
   -p, --preset=NAME      install a preset (dots --list-presets)
   -k, --packages=a,b     install only these packages (dots --list-packages)
-      --wm=i3,niri,umbriel   desktops to set up (default: i3 niri; umbriel works together with niri and Noctalia)
+      --wm=i3,niri,umbriel   desktops to set up (default on CachyOS and Fedora: i3 niri umbriel; Ubuntu and Kali: i3)
   -L, --list-packages    every config package that can be installed on its own
   -P, --list-presets     every preset
   -l, --list             every install step

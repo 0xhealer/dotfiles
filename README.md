@@ -36,7 +36,7 @@ Prefer to read first? `bootstrap.sh` and `bootstrap.ps1` are short. Or clone or 
 | Target | Desktop | Terminal | Shell | Browser | Editors |
 | --- | --- | --- | --- | --- | --- |
 | Ubuntu, Kali | i3, polybar, rofi, picom, dunst | kitty | zsh, fish, starship | Brave | VS Code, Neovim |
-| CachyOS, Fedora | i3, plus niri or Umbriel with Noctalia | kitty | zsh, fish, starship | Brave | VS Code Insiders, Neovim |
+| CachyOS, Fedora | i3, plus niri and Umbriel with Noctalia | kitty | zsh, fish, starship | Brave | VS Code Insiders, Neovim |
 | Windows | none | Windows Terminal | PowerShell 7, starship | Brave | VS Code, Neovim |
 
 Kali also gets the pentest toolkit. Spotify is installed on every Linux distro.
@@ -73,7 +73,7 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 
 - **Theme:** Ayu Mirage everywhere. `theme ayu-mirage | wallpaper | toggle | status` recolours every app at once; `wallpaper` takes the colours from the current wallpaper (Linux).
 - **Font:** Maple Mono NF (SIL OFL) in `assets/fonts`. `font maple | ubuntu | list | status` switches it everywhere. Japanese and Korean glyphs come from Noto CJK (the `cjk-fonts` step).
-- **Desktop:** i3 on every distro; niri or Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | just-black | wallpaper`). `--wm=i3` skips the Wayland ones.
+- **Desktop:** i3 on every distro; niri and Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | just-black | wallpaper`). `--wm=i3` skips the Wayland ones; all three are installed by default.
 - **Keybindings:** identical across distros, see [KEYBINDINGS.md](KEYBINDINGS.md).
 - **Shell:** zsh, fish, bash and PowerShell share aliases, functions and a one-line session banner. `ghclone` and `ghcreate` wrap `gh` (run `gh auth login` first); repos go to `~/workspace/github`.
 - **Editors:** Neovim is the daily one (`configs/nvim`, one file per plugin under `lua/plugins/`). Emacs is optional, see [docs/EMACS.md](docs/EMACS.md).

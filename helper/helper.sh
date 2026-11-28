@@ -75,9 +75,9 @@ detect_platform() {
   DOTS_EXTRA_DE=""
   case " $id $like " in
     *" kali "*) DOTS_DISTRO=kali DOTS_FAMILY=debian DOTS_WM=i3 DOTS_EXTRA_DE=kde ;;
-    *" cachyos "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri}" ;;
-    *" fedora "*) DOTS_DISTRO=fedora DOTS_FAMILY=fedora DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri}" ;;
-    *" arch "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri}" ;;
+    *" cachyos "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri umbriel}" ;;
+    *" fedora "*) DOTS_DISTRO=fedora DOTS_FAMILY=fedora DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri umbriel}" ;;
+    *" arch "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri umbriel}" ;;
     *" ubuntu "* | *" debian "*) DOTS_DISTRO=ubuntu DOTS_FAMILY=debian DOTS_WM=i3 DOTS_EXTRA_DE=gnome ;;
     *) die "Unsupported distribution: ID=$id ID_LIKE=$like" ;;
   esac

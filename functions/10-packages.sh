@@ -50,7 +50,7 @@ if wm_has umbriel; then
   if [[ -f "$DOTS_ROOT/packages/$DOTS_DISTRO-umbriel.txt" ]]; then
     install_packages_from_file "$DOTS_ROOT/packages/$DOTS_DISTRO-umbriel.txt"
   else
-    log_warn "Umbriel has no package setup for $DOTS_DISTRO here (Arch and Fedora only); see https://docs.noctalia.dev/umbriel/installation/"
+    log_info "Umbriel is only packaged for Arch and Fedora, skipping on $DOTS_DISTRO; see https://docs.noctalia.dev/umbriel/installation/"
   fi
 fi
 
