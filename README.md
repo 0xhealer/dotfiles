@@ -76,7 +76,7 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 - **Desktop:** i3 on every distro; niri or Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | just-black | wallpaper`). `--wm=i3` skips the Wayland ones.
 - **Keybindings:** identical across distros, see [KEYBINDINGS.md](KEYBINDINGS.md).
 - **Shell:** zsh, fish, bash and PowerShell share aliases, functions and a one-line session banner. `ghclone` and `ghcreate` wrap `gh` (run `gh auth login` first); repos go to `~/workspace/github`.
-- **Editors:** Neovim is the daily one (`configs/nvim`, one file per plugin under `lua/plugins/`). Emacs is optional, see [docs/EMACS.md](docs/EMACS.md). Competitive programming helpers work the same in both: `F5` runs on `<name>.in`, `F6` judges every `<name>[.N].in` against its `.out`, and new files under `cp/`, `contest/` or `codeforces/` get a template.
+- **Editors:** Neovim is the daily one (`configs/nvim`, one file per plugin under `lua/plugins/`). Emacs is optional, see [docs/EMACS.md](docs/EMACS.md).
 - **tmux, yazi, ghostty:** tmux-which-key (prefix, then `Space`), a theme-aware status bar; yazi with an Ayu flavor; ghostty with a cursor trail shader (1.2+).
 - **Brave and Spotify:** the `brave-debloat` step writes managed policies to `/etc/brave/policies/managed/`; undo by deleting that file. Spotify comes with Spicetify (Sleek): open Spotify once, log in, then run `spicetify backup apply`.
 - **Japanese input:** `dots japanese` installs fcitx5 with Mozc; log in again, then `Ctrl+Space` toggles it.
