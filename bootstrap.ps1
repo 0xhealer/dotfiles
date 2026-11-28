@@ -17,18 +17,26 @@ function Invoke-DotsBootstrap {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
 
     $git = Get-Command git -ErrorAction SilentlyContinue
+    $url = "https://github.com/$repo.git"
+    $fresh = $true
     if ($git -and (Test-Path -LiteralPath (Join-Path $dest '.git'))) {
-        Write-Host "  updating $dest"
-        & git -C $dest pull --ff-only --quiet
-    } else {
+        $origin = (& git -C $dest remote get-url origin 2>$null)
+        if ($origin -and ($origin -replace '\.git$', '') -eq ($url -replace '\.git$', '')) {
+            Write-Host "  updating $dest"
+            & git -C $dest pull --ff-only --quiet
+            $fresh = ($LASTEXITCODE -ne 0) -or -not (Test-Path -LiteralPath (Join-Path $dest 'dots.cmd'))
+        }
+    }
+    if ($fresh) {
         if (Test-Path -LiteralPath $dest) {
             $old = "$dest.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
             Move-Item -LiteralPath $dest -Destination $old
             Write-Host "  moved the old folder to $old"
         }
         if ($git) {
-            Write-Host "  cloning https://github.com/$repo ($branch)"
-            & git clone --depth 1 --branch $branch --quiet "https://github.com/$repo.git" $dest
+            Write-Host "  cloning $url ($branch)"
+            & git clone --depth 1 --branch $branch --quiet $url $dest
+            if ($LASTEXITCODE -ne 0) { throw "git clone failed" }
         } else {
             # no git yet: download the zip, no installer needed
             Write-Host "  git not found, downloading the zip of $repo"
@@ -41,6 +49,7 @@ function Invoke-DotsBootstrap {
             Remove-Item -LiteralPath $zip, $tmp -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
+    if (-not (Test-Path -LiteralPath (Join-Path $dest 'dots.cmd'))) { throw "dots.cmd not found in $dest" }
 
     if ($env:DOTS_NO_RUN -eq '1') {
         Write-Host "  fetched to $dest. Next: $dest\dots.cmd --list-packages  |  --preset=general"
