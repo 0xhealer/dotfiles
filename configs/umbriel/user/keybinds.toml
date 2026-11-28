@@ -30,11 +30,11 @@
 "Mod+C" = "column-center"
 "Mod+Shift+X" = "window-center"
 
-# Window focus (vim-style, Mod+L opens the session menu; focus right is Mod+Right)
+# Window focus (vim-style + last)
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
-"Mod+L" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+L" = "window-focus-right"
 
 # Window move (vim-style)
 "Ctrl+Mod+H" = "window-move-left"

@@ -42,7 +42,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+H` | focus-column-left |
 | `Mod+J` | focus-window-down |
 | `Mod+K` | focus-window-up |
-| `Mod+L` | spawn "noctalia" "msg" "panel-toggle" "session" |
+| `Mod+L` | focus-column-right |
 | `Mod+Shift+Left` | move-column-left |
 | `Mod+Shift+Down` | move-window-down |
 | `Mod+Shift+Up` | move-window-up |
@@ -127,7 +127,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+H` | window-focus-left |
 | `Mod+J` | window-focus-down |
 | `Mod+K` | window-focus-up |
-| `Mod+L` | spawn noctalia msg panel-toggle session |
+| `Mod+L` | window-focus-right |
 | `Ctrl+Mod+H` | window-move-left |
 | `Ctrl+Mod+J` | window-move-down |
 | `Ctrl+Mod+K` | window-move-up |
