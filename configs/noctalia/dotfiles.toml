@@ -15,7 +15,8 @@ telemetry_enabled = false
     launcher_position = "center"
     clipboard_placement = "floating"
     clipboard_position = "center"
-    session_placement = "attached"
+    session_placement = "floating"
+    session_position = "center"
     wallpaper_placement = "attached"
     wallpaper_position = "center"
 
@@ -89,7 +90,7 @@ order = [ "default" ]
 
         [[bar.default.capsule_group]]
         id = "g2"
-        members = [ "tray", "notifications", "clipboard", "network", "bluetooth", "output_volume", "battery" ]
+        members = [ "wallpaper", "tray", "notifications", "clipboard", "network", "bluetooth", "output_volume", "battery" ]
         enabled = true
         fill = "surface_container"
         border = "surface_container_highest"
@@ -163,6 +164,9 @@ type = "clock"
 
 [widget.widget]
 type = "thepunkoff/pomodoro:widget"
+
+[widget.wallpaper]
+type = "ishan0121/wallpaper-deck:bar"
 
 [widget.bar]
 type = "noctalia/umbriel-companion:bar"

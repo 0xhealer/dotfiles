@@ -17,7 +17,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Shift+V` | spawn "noctalia" "msg" "panel-toggle" "clipboard" |
 | `Mod+N` | spawn "noctalia" "msg" "notification-dnd-toggle" |
 | `Mod+Shift+N` | spawn "noctalia" "msg" "notification-clear-active" |
-| `Mod+W` | spawn "sh" "-c" "noctalia msg plugin ishan0121/wallpaper-deck:picker toggle \|\| { notify... |
+| `Mod+W` | spawn "sh" "-c" "noctalia msg panel-toggle ishan0121/wallpaper-deck:picker \|\| { notify-... |
 | `Mod+Shift+W` | spawn "noctalia" "msg" "wallpaper-random" |
 | `Mod+Alt+L` | spawn "noctalia" "msg" "session" "lock" |
 | `Mod+Shift+E` | spawn "noctalia" "msg" "panel-toggle" "session" |
@@ -42,7 +42,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+H` | focus-column-left |
 | `Mod+J` | focus-window-down |
 | `Mod+K` | focus-window-up |
-| `Mod+L` | focus-column-right |
+| `Mod+L` | spawn "noctalia" "msg" "panel-toggle" "session" |
 | `Mod+Shift+Left` | move-column-left |
 | `Mod+Shift+Down` | move-window-down |
 | `Mod+Shift+Up` | move-window-up |
@@ -126,7 +126,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+H` | window-focus-left |
 | `Mod+J` | window-focus-down |
 | `Mod+K` | window-focus-up |
-| `Mod+L` | window-focus-right |
+| `Mod+L` | spawn noctalia msg panel-toggle session |
 | `Ctrl+Mod+H` | window-move-left |
 | `Ctrl+Mod+J` | window-move-down |
 | `Ctrl+Mod+K` | window-move-up |
