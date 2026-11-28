@@ -61,7 +61,7 @@ keybindings [app]                  # keybindings read from the live configs
 
 `./dots init` copies the repo to `~/.dotfiles` and puts `dots` in `~/.local/bin`. Presets and packages are defined in `presets.conf` and `helper/packages.sh`. A package installs only itself; some share a step (zsh, fish and tmux belong to `shell`).
 
-Configs are copied into `$HOME`, so re-run the step after editing the repo. Logs go to `~/.local/state/dotfiles`. Environment: `DOTS_LOGIN_SHELL` (default `zsh`), `DOTS_UPGRADE=1` (full upgrade first), `GIT_NAME`, `GIT_EMAIL`. Git identity lives in `~/.gitconfig.local`.
+Configs are copied into `$HOME`, so re-run the step after editing the repo. Logs go to `~/.local/state/dotfiles`. Environment: `DOTS_LOGIN_SHELL` (login shell, zsh unless set), `DOTS_UPGRADE=1` (full upgrade first), `GIT_NAME`, `GIT_EMAIL`. Git identity lives in `~/.gitconfig.local`.
 
 ### Windows
 
