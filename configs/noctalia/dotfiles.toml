@@ -41,7 +41,7 @@ order = [ "default" ]
     padding = 5
     radius = 18
     show_on_workspace_switch = false
-    start = [ "control-center", "group:g1", "active_window" ]
+    start = [ "control-center", "group:g5", "group:g1", "active_window" ]
     center = [ "group:g4" ]
     end = [ "group:g3", "group:g2", "session" ]
 
@@ -54,6 +54,18 @@ order = [ "default" ]
         border_width = 1.0
         opacity = 0.5
         padding = 9.0
+
+        [[bar.default.capsule_group]]
+        id = "g5"
+        members = [ "widget", "bar", "monitor" ]
+        accordion = true
+        accordion_direction = "end"
+        enabled = true
+        fill = "surface_container"
+        border = "surface_container_highest"
+        border_width = 1.0
+        opacity = 0.5
+        padding = 6.0
 
         [[bar.default.capsule_group]]
         id = "g4"
@@ -134,10 +146,29 @@ transition_on_startup = false
 enable_ddcutil = true
 sync_all_monitors = true
 
+[plugins]
+auto_update = "none"
+enabled = [
+    "noctalia/kaomoji",
+    "noctalia/umbriel-companion",
+    "thepunkoff/pomodoro",
+    "muhammadessam/umbriel-monitor-control",
+    "ishan0121/wallpaper-deck"
+]
+
 [widget.clock]
 color = "primary"
 format = "{:%-I:%M}"
 type = "clock"
+
+[widget.widget]
+type = "thepunkoff/pomodoro:widget"
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.monitor]
+type = "muhammadessam/umbriel-monitor-control:monitor"
 
 [widget.date]
 color = "on_surface"
@@ -217,5 +248,6 @@ terminal_colors = "palette"
 
     [theme.templates]
     enable_builtin_templates = true
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "niri", "qt" ]
-    enable_community_templates = false
+    builtin_ids = [ "btop", "cava", "foot", "ghostty", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
+    enable_community_templates = true
+    community_ids = [ "sonora", "cressida", "telegram", "obs", "herdr", "herdr-app", "starship", "tmux", "yazi" ]

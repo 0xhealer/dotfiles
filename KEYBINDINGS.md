@@ -17,7 +17,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Shift+V` | spawn "noctalia" "msg" "panel-toggle" "clipboard" |
 | `Mod+N` | spawn "noctalia" "msg" "notification-dnd-toggle" |
 | `Mod+Shift+N` | spawn "noctalia" "msg" "notification-clear-active" |
-| `Mod+W` | spawn "sh" "-c" "if command -v qs >/dev/null && [ -f $HOME/.local/share/noctalia/plugin... |
+| `Mod+W` | spawn "sh" "-c" "noctalia msg plugin ishan0121/wallpaper-deck:picker toggle \|\| { notify... |
 | `Mod+Shift+W` | spawn "noctalia" "msg" "wallpaper-random" |
 | `Mod+Alt+L` | spawn "noctalia" "msg" "session" "lock" |
 | `Mod+Shift+E` | spawn "noctalia" "msg" "panel-toggle" "session" |
