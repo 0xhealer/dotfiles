@@ -1,4 +1,13 @@
-# dotfiles
+<h1 align="center">dotfiles</h1>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/0xhealer/dotfiles?style=flat-square&color=FFCC66&labelColor=1F2430"></a>
+  <img alt="Linux and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-73D0FF?style=flat-square&labelColor=1F2430">
+  <img alt="Theme: Ayu Mirage" src="https://img.shields.io/badge/theme-Ayu%20Mirage-DFBFFF?style=flat-square&labelColor=1F2430">
+  <img alt="Font: Maple Mono" src="https://img.shields.io/badge/font-Maple%20Mono-FFCC66?style=flat-square&labelColor=1F2430">
+  <a href="https://github.com/0xhealer/dotfiles/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/0xhealer/dotfiles?style=flat-square&color=73D0FF&labelColor=1F2430"></a>
+  <a href="https://github.com/0xhealer/dotfiles/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/0xhealer/dotfiles?style=flat-square&color=FFCC66&labelColor=1F2430"></a>
+</p>
 
 > **Disclaimer.** This repo is built around my own machines and habits (CachyOS, Fedora, Ubuntu, Kali and Windows; Ayu Mirage and Maple Mono; niri, Umbriel and i3). It is published so you can read it and borrow ideas, **not to be copied blindly**. Read what a step does before you run it, start with `dots --dry-run`, and expect to change things. It installs packages, writes into `$HOME` (replaced files are backed up to `~/.dotfiles-backup`) and, for some steps, changes system settings with sudo. No warranty, see [LICENSE](LICENSE).
 
@@ -104,7 +113,8 @@ assets/fonts               fonts (wallpapers live in github.com/0xhealer/wallpap
 
 Most of this is other people's work that I configured or learned from. Thank you to:
 
-- **JellyDotFiles** and its author, for the `bootstrap` verbs idea behind `dots`, and the Umbriel, Noctalia, herdr, fuzzel, foot and keyd setups I adapted.
+- **[dilloon](https://github.com/dilloon)**, for the idea behind the `dots` command (one CLI with verbs over modular steps).
+- **JellyDotFiles** and its author, for the Umbriel, Noctalia, herdr, fuzzel, foot and keyd setups I adapted.
 - **Noctalia** and **Umbriel** (the Noctalia project), the shell and the Wayland compositor.
 - **Ayu** (dempfi/ayu) for the Ayu Mirage palette, ported here to every app.
 - **Maple Mono** by subframe7536 ([maple-font](https://github.com/subframe7536/maple-font), SIL OFL), plus Ubuntu Nerd and Symbols Nerd from the [Nerd Fonts](https://www.nerdfonts.com/) project and Google's Noto CJK.
