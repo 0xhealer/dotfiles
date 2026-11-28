@@ -17,7 +17,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Shift+V` | spawn "noctalia" "msg" "panel-toggle" "clipboard" |
 | `Mod+N` | spawn "noctalia" "msg" "notification-dnd-toggle" |
 | `Mod+Shift+N` | spawn "noctalia" "msg" "notification-clear-active" |
-| `Mod+W` | spawn "sh" "-c" "noctalia msg panel-toggle ishan0121/wallpaper-deck:picker \|\| { notify-... |
+| `Mod+W` | spawn "sh" "-c" "noctalia msg panel-toggle type3demo/wallpaper-carousel:keys \|\| { notif... |
 | `Mod+Shift+W` | spawn "noctalia" "msg" "wallpaper-random" |
 | `Mod+Alt+L` | spawn "noctalia" "msg" "session" "lock" |
 | `Mod+Shift+E` | spawn "noctalia" "msg" "panel-toggle" "session" |
@@ -103,6 +103,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Shift+C` | cheatsheet-toggle |
 | `Mod+Shift+Return` | workspace-set-layout toggle |
 | `Mod+Shift+Escape` | shortcuts-inhibit-toggle |
+| `Mod+Shift+W` | spawn noctalia msg panel-toggle type3demo/wallpaper-carousel:keys |
 | `Mod+X` | spawn noctalia msg panel-toggle session |
 | `Mod+Space` | scratchpad-toggle |
 | `Mod+Shift+Space` | window-move-to-scratchpad |

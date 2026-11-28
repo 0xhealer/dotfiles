@@ -104,6 +104,9 @@ setup_noctalia() {
   run mkdir -p "$HOME/.config/noctalia/templates"
   link_config "$c/noctalia/templates/spicetify-text.ini" "$HOME/.config/noctalia/templates/spicetify-text.ini"
   link_config "$c/noctalia/dotfiles.toml" "$HOME/.config/noctalia/dotfiles.toml"
+  # plugins that are not in the official or community sources yet are placed by hand
+  run mkdir -p "$HOME/.local/share/noctalia/plugins"
+  link_config "$c/noctalia/plugins/wallpaper-carousel" "$HOME/.local/share/noctalia/plugins/wallpaper-carousel"
   # Ayu Mirage (default) and Just Black palettes, selectable with noctalia-palette
   run mkdir -p "$HOME/.config/noctalia/palettes"
   link_config "$c/noctalia/palettes/AyuMirage.json" "$HOME/.config/noctalia/palettes/AyuMirage.json"

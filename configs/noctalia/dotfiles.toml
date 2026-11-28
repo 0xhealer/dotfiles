@@ -142,7 +142,7 @@ order = [ "default" ]
 
         [[bar.default.capsule_group]]
         id = "g2"
-        members = [ "wallpaper", "tray", "notifications", "clipboard", "network", "bluetooth", "output_volume", "battery" ]
+        members = [ "tray", "notifications", "clipboard", "network", "bluetooth", "output_volume", "battery" ]
         enabled = true
         fill = "surface_container"
         border = "surface_container_highest"
@@ -323,8 +323,11 @@ enabled = [
     "noctalia/umbriel-companion",
     "thepunkoff/pomodoro",
     "muhammadessam/umbriel-monitor-control",
-    "ishan0121/wallpaper-deck"
+    "type3demo/wallpaper-carousel"
 ]
+
+[plugin_settings."type3demo/wallpaper-carousel"]
+wallpaper_dir = "~/Pictures/Wallpapers"
 
 [widget.clock]
 color = "primary"
@@ -333,9 +336,6 @@ type = "clock"
 
 [widget.widget]
 type = "thepunkoff/pomodoro:widget"
-
-[widget.wallpaper]
-type = "ishan0121/wallpaper-deck:bar"
 
 [widget.bar]
 type = "noctalia/umbriel-companion:bar"

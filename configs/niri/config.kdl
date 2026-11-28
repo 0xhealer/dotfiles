@@ -97,7 +97,7 @@ binds {
     Mod+N           { spawn "noctalia" "msg" "notification-dnd-toggle"; }
     Mod+Shift+N     { spawn "noctalia" "msg" "notification-clear-active"; }
 
-    Mod+W       { spawn "sh" "-c" "noctalia msg panel-toggle ishan0121/wallpaper-deck:picker || { notify-send 'Wallpaper Deck unavailable' 'enable the plugin in Noctalia, picked a random wallpaper instead'; exec noctalia msg wallpaper-random; }"; }
+    Mod+W       { spawn "sh" "-c" "noctalia msg panel-toggle type3demo/wallpaper-carousel:keys || { notify-send 'Wallpaper Carousel unavailable' 'enable the plugin in Noctalia, picked a random wallpaper instead'; exec noctalia msg wallpaper-random; }"; }
     Mod+Shift+W { spawn "noctalia" "msg" "wallpaper-random"; }
 
     Mod+Alt+L   { spawn "noctalia" "msg" "session" "lock"; }

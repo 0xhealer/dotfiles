@@ -78,6 +78,7 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 - **Shell:** zsh, fish, bash and PowerShell share aliases, functions and a one-line session banner. `ghclone` and `ghcreate` wrap `gh` (run `gh auth login` first); repos go to `~/workspace/github`.
 - **Editors:** Neovim is the daily one (`configs/nvim`, one file per plugin under `lua/plugins/`). Emacs is optional, see [docs/EMACS.md](docs/EMACS.md).
 - **tmux, yazi, ghostty:** tmux-which-key (prefix, then `Space`), a theme-aware status bar; yazi with an Ayu flavor; ghostty with a cursor trail shader (1.2+).
+- **Wallpaper picker:** the Wallpaper Carousel plugin; `Mod+W` on niri, `Mod+Shift+W` on Umbriel.
 - **Brave and Spotify:** the `brave-debloat` step writes managed policies to `/etc/brave/policies/managed/`; undo by deleting that file. Spotify comes with Spicetify (Sleek): open Spotify once, log in, then run `spicetify backup apply`.
 - **Japanese input:** `dots japanese` installs fcitx5 with Mozc; log in again, then `Ctrl+Space` toggles it.
 - **Login screen:** `dots qylock` installs the qylock SDDM themes (CachyOS and Fedora); `qylock-theme list | <name> | preview <name>` switches.
@@ -121,6 +122,7 @@ Most of this is other people's work that I configured or learned from. Thank you
 - **qylock** by Darkkal44 ([qylock](https://github.com/Darkkal44/qylock)) for the SDDM login themes.
 - **tmux-which-key** by alexwforsythe, **yazi** by sxyazi and its plugin authors (compress, lin-decompress, mount), **Neovim**, **Starship**, **fastfetch**, **kitty**, **ghostty**, **foot**, **fuzzel**, **lazygit**, **mpv**, **keyd**.
 - **spicetify-themes** (Sleek) for Spotify, and **claude-desktop-debian** by aaddrick.
+- **type3demo** for the Wallpaper Carousel Noctalia plugin (MIT), bundled in `configs/noctalia/plugins` until it is in the community plugin repo.
 - **Chris Titus Tech's winutil** for the Windows and Brave debloat lists, and **philipl/vmware-host-modules** for the VMware module build.
 - **PEASS-ng**, **PayloadsAllTheThings**, **jwt_tool** and **firmwalker** in the pentest tooling.
 
