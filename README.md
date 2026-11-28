@@ -106,14 +106,14 @@ functions/                 numbered Linux steps (bash)
 modules/                   numbered Windows steps (PowerShell)
 packages/                  package lists per distro
 configs/                   one folder per application
-assets/fonts               fonts (wallpapers live in github.com/0xhealer/wallpapers)
+assets/fonts               fonts
 ```
 
 ## Credits
 
 Most of this is other people's work that I configured or learned from. Thank you to:
 
-- **[dilloon](https://github.com/dilloon)**, for the idea behind the `dots` command (one CLI with verbs over modular steps).
+- **[dmmulroy](https://github.com/dmmulroy)**, for the idea behind the `dots` command (one CLI with verbs over modular steps).
 - **JellyDotFiles** and its author, for the Umbriel, Noctalia, herdr, fuzzel, foot and keyd setups I adapted.
 - **Noctalia** and **Umbriel** (the Noctalia project), the shell and the Wayland compositor.
 - **Ayu** (dempfi/ayu) for the Ayu Mirage palette, ported here to every app.
@@ -123,6 +123,5 @@ Most of this is other people's work that I configured or learned from. Thank you
 - **spicetify-themes** (Sleek) for Spotify, and **claude-desktop-debian** by aaddrick.
 - **Chris Titus Tech's winutil** for the Windows and Brave debloat lists, and **philipl/vmware-host-modules** for the VMware module build.
 - **PEASS-ng**, **PayloadsAllTheThings**, **jwt_tool** and **firmwalker** in the pentest tooling.
-- Wallpapers are in [0xhealer/wallpapers](https://github.com/0xhealer/wallpapers), with their own credits file.
 
 If I took an idea from you and forgot to list it, open an issue and I will add it.
