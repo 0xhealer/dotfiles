@@ -27,7 +27,6 @@ if (-not (Test-DryRun)) {
         Write-Ok 'default theme moved to Ayu Mirage'
     }
     $mode = (Get-Content -LiteralPath $modeFile -Raw).Trim()
-    if ($mode -in @('butter', 'rose-pine', 'solarized-osaka', 'nosferatu')) { $mode = 'ayu-mirage'; Set-Content -LiteralPath $modeFile -Value $mode -NoNewline }  # removed themes
     $palette = @{ 'ayu-mirage' = 'ayu_mirage' }[$mode]
     $sp = Join-Path (Join-Path $HOME '.config') 'starship.toml'
     if ($palette -and (Test-Path -LiteralPath $sp)) {

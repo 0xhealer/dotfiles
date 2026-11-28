@@ -41,7 +41,7 @@ case "$DOTS_FAMILY" in
   fedora)
     if ! flatpak list --user 2>/dev/null | grep -q com.spotify.Client; then
       if ! install_spotify_flatpak; then
-        log_warn "could not install Spotify from Flathub, install it later and re-run: ./install.sh spotify"
+        log_warn "could not install Spotify from Flathub, install it later and re-run: dots spotify"
         exit 0
       fi
     fi

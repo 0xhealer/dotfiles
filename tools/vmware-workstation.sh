@@ -42,7 +42,7 @@ install_deps() {
 
 # the installer: VMWARE_BUNDLE, then the repo root (copy it there by hand), then ~/Downloads
 find_bundle() {
-  local b="${VMWARE_BUNDLE:-}" c
+  local b="${VMWARE_BUNDLE:-}"
   if [[ -z "$b" ]]; then
     b="$(ls -t "$DOTS_ROOT"/VMware-Workstation-Full-*.bundle "$HOME"/Downloads/VMware-Workstation-Full-*.bundle 2>/dev/null | head -n1 || true)"
   fi

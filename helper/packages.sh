@@ -83,7 +83,6 @@ list_packages() {
   printf '\nInstall some: %sdots --packages=zsh,nvim%s   Presets: %sdots --list-presets%s\n' "$C_CYAN" "$C_RESET" "$C_CYAN" "$C_RESET"
 }
 
-# system package for a program, installed only when the program is missing
 pkg_ensure_program() {
   local prog="$1" sys="$2"
   [[ "$prog" == "-" || "$sys" == "-" ]] && return 0
@@ -95,7 +94,6 @@ pkg_ensure_program() {
   fi
 }
 
-# copy-kind deploy: every src|dst pair from item_paths
 pkg_copy() {
   local line src dst
   while IFS= read -r line; do
@@ -120,7 +118,6 @@ pkg_keyd() {
   fi
 }
 
-# install one package; step-backed packages run their step once per run
 pkg_install_one() {
   local name="$1" kind prog sys
   pkg_exists "$name" || die "unknown package '$name' (see dots --list-packages)"

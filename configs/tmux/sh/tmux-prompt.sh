@@ -17,15 +17,12 @@ pane_cwd=$(tmux display-message -p '#{pane_current_path}')
 
 case $kind in
   new-session)
-    title=' New session '
     initial=''
     ;;
   rename-session)
-    title=' Rename session '
     initial=$(tmux display-message -p '#S')
     ;;
   rename-window)
-    title=' Rename window '
     initial=$(tmux display-message -p '#W')
     ;;
 esac

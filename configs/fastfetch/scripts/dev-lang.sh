@@ -62,7 +62,7 @@ declare -a table=(
     "sh:bash:bash --version 2>/dev/null | head -1 | awk '{print \$4}'"
 )
 
-best_ext="" best_lang="" best_ver_cmd="" best_count=0
+best_lang="" best_ver_cmd="" best_count=0
 for entry in "${table[@]}"; do
     ext="${entry%%:*}"; rest="${entry#*:}"
     lang="${rest%%:*}"; ver_cmd="${rest#*:}"
@@ -75,7 +75,6 @@ for entry in "${table[@]}"; do
 
     if (( count > best_count )); then
         best_count=$count
-        best_ext=$ext
         best_lang=$lang
         best_ver_cmd=$ver_cmd
     fi

@@ -2,7 +2,7 @@
 # Per-tool contract for the Linux installer: every tool has a status check and an uninstall.
 #   dots status              every tool: ok / differs / missing
 #   dots uninstall tmux ...  remove only what that tool put in $HOME (a backup is kept first)
-# Install stays the existing step: the "step" column says which `./install.sh <step>` installs the tool.
+# Install stays the existing step: the "step" column says which `dots <step>` installs the tool.
 # Deployment is by copy, so "ok" means the copy is identical to the repo, "differs" means you edited it
 # (or the repo moved on: re-run the step), "missing" means it is not installed.
 
@@ -70,7 +70,6 @@ item_generated() {
 # fonts live in one folder; maple-mono is just the Maple files in it
 item_fonts_dest() { printf '%s' "${XDG_DATA_HOME:-$HOME/.local/share}/fonts/dotfiles"; }
 
-# print ok | differs | missing, return 0 only for ok
 item_state() {
   local item="$1" line src dst missing=0 differs=0 n=0 dest f
   case "$item" in
@@ -135,7 +134,6 @@ items_status() {
   return $bad
 }
 
-# remove only what the tool owns; the files go to the backup folder first, so nothing is lost
 item_uninstall() {
   local item="$1" line dst f dest
   item_known "$item" || die "unknown tool '$item' (see dots status)"

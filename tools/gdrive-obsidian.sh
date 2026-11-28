@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Google Drive on Linux (rclone mount as a systemd user service) and an Obsidian vault inside it.
-# There is no official Google Drive client for Linux, so this uses rclone.
 #
 # Usage: tools/gdrive-obsidian.sh [-n] [setup|auth|service|vault|status|unmount]
 #   setup    everything below, in order (default)
@@ -118,8 +117,7 @@ UNIT
   run systemctl --user daemon-reload
   run systemctl --user enable --now "$unit"
   if ! is_dry; then
-    local i
-    for i in 1 2 3 4 5 6 7 8 9 10; do mounted && break; sleep 1; done
+    for _ in 1 2 3 4 5 6 7 8 9 10; do mounted && break; sleep 1; done
     if mounted; then
       log_ok "Google Drive mounted at $mount_dir"
     else

@@ -61,7 +61,7 @@ require_user() {
 
 detect_platform() {
   [[ -n "${DOTS_DISTRO:-}" ]] && return 0
-  [[ "$(uname -s)" == Linux ]] || die "install.sh supports Linux only. Use install.ps1 on Windows."
+  [[ "$(uname -s)" == Linux ]] || die "dots supports Linux only. Use install.ps1 on Windows."
   [[ -r "$DOTS_OS_RELEASE" ]] || die "Cannot read $DOTS_OS_RELEASE"
 
   local id like ver

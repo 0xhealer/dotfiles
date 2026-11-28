@@ -9,7 +9,7 @@ known=(ninja_gaiden enfield pixel-sakura wuwa sword dots)
 
 installed=()
 for t in "${known[@]}"; do [[ -f "$dir/$t/Main.qml" ]] && installed+=("$t"); done
-((${#installed[@]})) || { echo "no qylock themes installed, run: ./install.sh qylock" >&2; exit 1; }
+((${#installed[@]})) || { echo "no qylock themes installed, run: dots qylock" >&2; exit 1; }
 
 current="$(grep -h '^Current=' "$conf" 2>/dev/null | tail -1 | cut -d= -f2 || true)"
 
@@ -27,9 +27,9 @@ case "${1:-list}" in
   *)
     t="$1"
     [[ -f "$dir/$t/Main.qml" ]] || { echo "theme '$t' is not installed; installed: ${installed[*]}" >&2; exit 1; }
-    [[ -f "$conf" ]] || { echo "$conf not found, run: ./install.sh qylock" >&2; exit 1; }
+    [[ -f "$conf" ]] || { echo "$conf not found, run: dots qylock" >&2; exit 1; }
     sudo sed -i -E "s/^Current=.*/Current=$t/" "$conf"
-    sudo touch /etc/sddm.conf.d/.qylock-user-choice # tells ./install.sh to keep this choice
+    sudo touch /etc/sddm.conf.d/.qylock-user-choice # tells dots to keep this choice
     echo "greeter theme set to $t (log out to see it)"
     ;;
 esac

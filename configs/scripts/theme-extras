@@ -58,8 +58,6 @@ def recolour(text, roles):
 
 def main():
     mode = read(os.path.join(CFG, "mode"), "ayu-mirage")
-    if mode in ("butter", "rose-pine", "solarized-osaka", "nosferatu"):  # removed themes: fall back to the default
-        mode = "ayu-mirage"
     if mode not in NVIM:
         sys.exit(f"theme-extras: unknown mode '{mode}'")
     roles = {}

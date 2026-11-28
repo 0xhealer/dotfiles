@@ -188,8 +188,7 @@ setup_niri() {
   setup_noctalia
 }
 
-# Umbriel (Wayland compositor from the Noctalia project), selectable next to i3 and niri: DOTS_WMS="umbriel" or
-# dots install --wm=i3,niri,umbriel. Noctalia is its shell (started by autostart in user/general.toml).
+# Umbriel (Noctalia project compositor); Noctalia is its shell, started by autostart in user/general.toml.
 setup_umbriel() {
   local c="$DOTS_ROOT/configs" id="" machine
   has umbriel || log_warn "umbriel is not installed (Arch: AUR umbriel-git, Fedora: Terra umbriel-nightly)"

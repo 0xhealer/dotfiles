@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # bash: Starship prompt and the session banner (sourced from ~/.bashrc by the installer)
 [[ $- == *i* ]] || return 0
 export STARSHIP_CONFIG="$HOME/.config/starship.toml"

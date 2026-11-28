@@ -31,7 +31,7 @@ setup_gnome() {
     return 0
   fi
   if ! is_dry && [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
-    log_warn "no session bus; run './install.sh desktop' from a terminal inside the GNOME session to apply keybindings"
+    log_warn "no session bus; run 'dots desktop' from a terminal inside the GNOME session to apply keybindings"
     return 0
   fi
 
