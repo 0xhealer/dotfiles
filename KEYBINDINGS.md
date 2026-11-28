@@ -103,39 +103,27 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Shift+C` | cheatsheet-toggle |
 | `Mod+Shift+Return` | workspace-set-layout toggle |
 | `Mod+Shift+Escape` | shortcuts-inhibit-toggle |
-| `Mod+Shift+W` | spawn noctalia msg panel-toggle type3demo/wallpaper-carousel:keys |
 | `Mod+X` | spawn noctalia msg panel-toggle session |
-| `Mod+Space` | scratchpad-toggle |
 | `Mod+Shift+Space` | window-move-to-scratchpad |
 | `Mod+Ctrl+Space` | window-restore-from-scratchpad |
-| `Mod+Tab` | scratchpad-focus-next |
 | `Mod+Alt+Space` | scratchpad-window-show-next |
 | `Mod+Alt+Shift+Space` | scratchpad-window-show-previous |
 | `Mod+Q` | window-close |
 | `Mod+Shift+Q` | window-kill |
 | `Mod+V` | window-toggle-floating |
 | `Mod+Alt+P` | window-toggle-pinned |
-| `Mod+F` | window-toggle-maximize |
 | `Mod+Shift+F` | window-toggle-maximize-to-edges |
 | `Ctrl+Shift+Mod+F` | window-toggle-fullscreen |
 | `Mod+R` | window-cycle-primary-extent |
-| `Mod+Shift+R` | window-cycle-primary-extent-back |
-| `Mod+D` | window-cycle-secondary-extent |
-| `Mod+Shift+D` | window-cycle-secondary-extent-back |
 | `Mod+C` | column-center |
 | `Mod+Shift+X` | window-center |
 | `Mod+H` | window-focus-left |
 | `Mod+J` | window-focus-down |
 | `Mod+K` | window-focus-up |
 | `Mod+L` | window-focus-right |
-| `Ctrl+Mod+H` | window-move-left |
-| `Ctrl+Mod+J` | window-move-down |
-| `Ctrl+Mod+K` | window-move-up |
-| `Ctrl+Mod+L` | window-move-right |
 | `Alt+Mod+H` | window-swap-left |
 | `Alt+Mod+J` | window-swap-down |
 | `Alt+Mod+K` | window-swap-up |
-| `Alt+Mod+L` | window-swap-right |
 | `Mod+BracketLeft` | window-consume-left |
 | `Mod+BracketRight` | window-consume-right |
 | `Mod+Shift+BracketLeft` | window-consume-from-left |
@@ -143,15 +131,12 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Ctrl+BracketLeft` | window-consume-or-expel-left |
 | `Mod+Ctrl+BracketRight` | window-consume-or-expel-right |
 | `Mod+Return` | spawn kitty |
-| `Mod+W` | spawn brave |
 | `Mod+E` | spawn thunar |
 | `Mod+Shift+A` | column-toggle-tabbed |
 | `Mod+Shift+B` | column-toggle-tab-bar |
-| `Mod+Shift+N` | column-move-tab-next |
 | `Mod+Shift+P` | column-move-tab-previous |
 | `Ctrl+Mod+Tab` | column-focus-tab-next |
 | `Ctrl+Shift+Mod+Tab` | column-focus-tab-previous |
-| `Mod+Shift+T` | column-set-display tabbed |
 | `Mod+Shift+Y` | column-set-display normal |
 | `Mod+1` | workspace-switch 1 |
 | `Mod+2` | workspace-switch 2 |
@@ -182,10 +167,6 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Ctrl+Shift+Mod+U` | column-move-to-workspace-next |
 | `Mod+Shift+I` | workspace-move-up |
 | `Mod+Shift+U` | workspace-move-down |
-| `Shift+Mod+H` | output-focus-left |
-| `Shift+Mod+L` | output-focus-right |
-| `Shift+Mod+K` | output-focus-up |
-| `Shift+Mod+J` | output-focus-down |
 | `Ctrl+Shift+Mod+H` | column-move-to-output-left |
 | `Ctrl+Shift+Mod+L` | column-move-to-output-right |
 | `Ctrl+Shift+Mod+K` | column-move-to-output-up |
@@ -210,9 +191,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `submap[resize],U` | window-modify-secondary-extent -0.05 |
 | `submap[resize],I` | window-modify-secondary-extent 0.05 |
 | `Mod+Shift+S` | spawn noctalia msg screenshot-region |
-| `Print` | spawn noctalia msg screenshot-fullscreen |
 | `Alt+Tab` | spawn noctalia msg window-switcher |
-| `Mod+Comma` | spawn noctalia msg settings-toggle |
 | `Alt+Space` | spawn noctalia msg panel-toggle launcher |
 | `XF86AudioRaiseVolume` | spawn noctalia msg volume-up 2% |
 | `XF86AudioLowerVolume` | spawn noctalia msg volume-down 2% |
@@ -228,15 +207,82 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Shift+Mod+WheelDown` | workspace-next |
 | `Ctrl+Mod+WheelUp` | window-move-to-workspace-previous |
 | `Ctrl+Mod+WheelDown` | window-move-to-workspace-next |
-| `Mod+Shift+Left` | window-set-region left |
-| `Mod+Shift+Right` | window-set-region right |
-| `Mod+Shift+Up` | window-set-region top |
-| `Mod+Shift+Down` | window-set-region bottom |
-| `Mod+Shift+Home` | window-set-region top_left |
-| `Mod+Shift+End` | window-set-region bottom_left |
-| `Mod+Shift+Prior` | window-set-region top_right |
-| `Mod+Shift+Next` | window-set-region bottom_right |
 | `Mod+Backspace` | window-clear-region |
+| `Mod+Shift+Slash` | cheatsheet-toggle |
+| `Mod+B` | spawn browser-open |
+| `Mod+Space` | spawn noctalia msg panel-toggle launcher |
+| `Mod+D` | spawn noctalia msg panel-toggle launcher |
+| `Mod+Shift+D` | spawn noctalia msg panel-toggle launcher |
+| `Mod+S` | spawn noctalia msg panel-toggle control-center |
+| `Mod+Shift+V` | spawn noctalia msg panel-toggle clipboard |
+| `Mod+N` | spawn noctalia msg notification-dnd-toggle |
+| `Mod+Shift+N` | spawn noctalia msg notification-clear-active |
+| `Mod+W` | spawn noctalia msg panel-toggle type3demo/wallpaper-carousel:keys |
+| `Mod+Shift+W` | spawn noctalia msg wallpaper-random |
+| `Mod+Alt+L` | spawn noctalia msg session lock |
+| `Mod+Shift+E` | spawn noctalia msg panel-toggle session |
+| `Mod+Shift+R` | spawn noctalia msg config-reload |
+| `Mod+Tab` | spawn noctalia msg window-switcher |
+| `Mod+Shift+T` | spawn terminal-opacity toggle |
+| `Mod+Ctrl+L` | spawn qylock-picker |
+| `Mod+Ctrl+M` | spawn teams-mic toggle |
+| `Print` | spawn noctalia msg screenshot-region |
+| `Ctrl+Print` | spawn noctalia msg screenshot-fullscreen |
+| `Mod+Left` | window-focus-left |
+| `Mod+Right` | window-focus-right |
+| `Mod+Up` | window-focus-up |
+| `Mod+Down` | window-focus-down |
+| `Mod+Shift+H` | window-move-left |
+| `Mod+Shift+J` | window-move-down |
+| `Mod+Shift+K` | window-move-up |
+| `Mod+Shift+L` | window-move-right |
+| `Mod+Shift+Left` | window-move-left |
+| `Mod+Shift+Down` | window-move-down |
+| `Mod+Shift+Up` | window-move-up |
+| `Mod+Shift+Right` | window-move-right |
+| `Mod+Ctrl+Left` | output-focus-left |
+| `Mod+Ctrl+Right` | output-focus-right |
+| `Mod+Ctrl+Shift+Left` | column-move-to-output-left |
+| `Mod+Ctrl+Shift+Right` | column-move-to-output-right |
+| `Mod+Next` | workspace-next |
+| `Mod+Prior` | workspace-previous |
+| `Mod+Shift+Next` | column-move-to-workspace-next |
+| `Mod+Shift+Prior` | column-move-to-workspace-previous |
+| `Mod+Shift+1` | window-move-to-workspace 1 |
+| `Mod+Shift+2` | window-move-to-workspace 2 |
+| `Mod+Shift+3` | window-move-to-workspace 3 |
+| `Mod+Shift+4` | window-move-to-workspace 4 |
+| `Mod+Shift+5` | window-move-to-workspace 5 |
+| `Mod+Shift+6` | window-move-to-workspace 6 |
+| `Mod+Shift+7` | window-move-to-workspace 7 |
+| `Mod+Shift+8` | window-move-to-workspace 8 |
+| `Mod+Shift+9` | window-move-to-workspace 9 |
+| `Mod+Shift+0` | window-move-to-workspace 10 |
+| `Mod+Comma` | window-consume-right |
+| `Mod+Period` | window-consume-or-expel-right |
+| `Mod+F` | window-toggle-fullscreen |
+| `Mod+M` | window-toggle-maximize |
+| `Mod+Minus` | window-modify-primary-extent -0.05 |
+| `Mod+Equal` | window-modify-primary-extent 0.05 |
+| `Mod+T` | column-toggle-tabbed |
+| `Mod+Grave` | scratchpad-toggle |
+| `Mod+Shift+Grave` | scratchpad-focus-next |
+| `Mod+Alt+D` | window-cycle-secondary-extent |
+| `Mod+Alt+Shift+D` | window-cycle-secondary-extent-back |
+| `Mod+Alt+Shift+R` | window-cycle-primary-extent-back |
+| `Mod+Alt+T` | column-set-display tabbed |
+| `Mod+Ctrl+Comma` | spawn noctalia msg settings-toggle |
+| `Ctrl+Mod+N` | column-move-tab-next |
+| `Alt+Mod+Semicolon` | window-swap-right |
+| `Mod+Alt+Left` | window-set-region left |
+| `Mod+Alt+Right` | window-set-region right |
+| `Mod+Alt+Up` | window-set-region top |
+| `Mod+Alt+Down` | window-set-region bottom |
+| `Mod+Alt+Home` | window-set-region top_left |
+| `Mod+Alt+End` | window-set-region bottom_left |
+| `Mod+Alt+Prior` | window-set-region top_right |
+| `Mod+Alt+Next` | window-set-region bottom_right |
+| `XF86AudioMicMute` | spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle |
 
 ## i3 (Super)
 
