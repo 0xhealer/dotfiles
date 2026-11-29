@@ -88,7 +88,7 @@ binds {
 
     Mod+Return       { spawn "kitty"; }
     Mod+B { spawn "sh" "-c" "for b in brave-browser brave brave-bin firefox firefox-esr; do command -v \"$b\" >/dev/null && exec \"$b\"; done; exec xdg-open about:blank"; }
-    Mod+E { spawn "thunar"; }
+    Mod+E { spawn "sh" "-c" "if command -v luciole >/dev/null; then exec luciole; else exec thunar; fi"; }
     Mod+Space       { spawn "sh" "-c" "if command -v vicinae >/dev/null; then exec vicinae toggle; else exec noctalia msg panel-toggle launcher; fi"; }
     Mod+D           { spawn "sh" "-c" "if command -v vicinae >/dev/null; then exec vicinae toggle; else exec noctalia msg panel-toggle launcher; fi"; }
     Mod+Shift+D     { spawn "noctalia" "msg" "panel-toggle" "launcher"; }

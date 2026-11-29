@@ -15,6 +15,58 @@ log_step "Display manager"
 
 source "$(dirname "${BASH_SOURCE[0]}")/../helper/qylock.sh"
 
+# Noctalia Greeter (greetd) is the login screen on Arch and Fedora, so login looks like the Noctalia lock screen.
+# It needs the noctalia-greeter package (CachyOS repo, Arch AUR, Fedora 44+ via Terra); otherwise SDDM below is used.
+# DOTS_GREETER=sddm skips it.
+install_noctalia_greeter() {
+  [[ "${DOTS_GREETER:-noctalia}" == noctalia ]] || return 1
+  case "$DOTS_FAMILY" in
+    arch)
+      pkg_install greetd
+      if pkg_available noctalia-greeter; then pkg_install noctalia-greeter; else aur_install noctalia-greeter; fi
+      ;;
+    fedora)
+      # shellcheck disable=SC1091
+      [[ "$(. /etc/os-release && printf '%s' "${VERSION_ID:-0}")" -ge 44 ]] || { log_info "noctalia-greeter needs Fedora 44 or newer"; return 1; }
+      if ! dnf repolist 2>/dev/null | grep -qi terra; then
+        sudo_run dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release || return 1
+      fi
+      pkg_install greetd noctalia-greeter
+      ;;
+    *) return 1 ;;
+  esac
+  if is_dry; then
+    log_ok "Noctalia Greeter would replace the current display manager"
+    return 0
+  fi
+  local session
+  session="$(command -v noctalia-greeter-session || true)"
+  if [[ -z "$session" ]]; then
+    log_warn "noctalia-greeter-session not found after the install, using SDDM"
+    return 1
+  fi
+  if [[ -f /etc/greetd/config.toml ]] && ! grep -q noctalia-greeter-session /etc/greetd/config.toml; then
+    sudo_run cp /etc/greetd/config.toml /etc/greetd/config.toml.dots-bak
+  fi
+  sudo_run mkdir -p /etc/greetd
+  write_root_file /etc/greetd/config.toml "[terminal]
+vt = 1
+
+[default_session]
+command = \"$session\"
+user = \"greeter\""
+  sudo_run noctalia-greeter-apply-appearance --setup-system || log_warn "noctalia-greeter-apply-appearance --setup-system failed"
+  local dm
+  for dm in sddm gdm lightdm; do
+    if systemctl is-enabled "$dm.service" >/dev/null 2>&1; then
+      sudo_run systemctl disable "$dm.service"
+    fi
+  done
+  sudo_run systemctl enable --force greetd.service
+  log_ok "Noctalia Greeter is the login screen from the next boot (Settings > Security > Noctalia Greeter > Sync Now copies your wallpaper and colours; the old config is kept as /etc/greetd/config.toml.dots-bak)"
+}
+
+
 remove_virtual_keyboard() {
   is_dry && return 0
   local pkg
@@ -75,6 +127,10 @@ DisplayServer=x11
   write_root_file /etc/sddm.conf.d/zz-dotfiles.conf "${general}[Theme]
 Current=$theme"
 }
+
+if [[ "$DOTS_FAMILY" != debian ]] && install_noctalia_greeter; then
+  exit 0
+fi
 
 if [[ "$DOTS_FAMILY" != debian ]]; then
   pkg_install sddm

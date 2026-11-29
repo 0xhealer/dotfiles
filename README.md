@@ -74,6 +74,7 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 - **Theme:** Ayu Mirage everywhere. `theme ayu-mirage | wallpaper | toggle | status` recolours every app at once; `wallpaper` takes the colours from the current wallpaper (Linux).
 - **Font:** Maple Mono NF (SIL OFL) in `assets/fonts`. `font maple | ubuntu | list | status` switches it everywhere. Japanese and Korean glyphs come from Noto CJK (the `cjk-fonts` step).
 - **Desktop:** i3 on every distro; niri and Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | just-black | wallpaper`). `--wm=i3` skips the Wayland ones; all three are installed by default.
+- **File manager:** Luciole (Noctalia) on niri and Umbriel (`Mod+E`), Thunar on i3 and as the fallback.
 - **Keybindings:** identical across distros, see [KEYBINDINGS.md](KEYBINDINGS.md).
 - **Shell:** zsh, fish, bash and PowerShell share aliases, functions and a one-line session banner. `ghclone` and `ghcreate` wrap `gh` (run `gh auth login` first); repos go to `~/workspace/github`.
 - **Editors:** Neovim is the daily one (`configs/nvim`, one file per plugin under `lua/plugins/`). Emacs is optional, see [docs/EMACS.md](docs/EMACS.md).
@@ -81,7 +82,7 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 - **Wallpaper picker:** the Wallpaper Carousel plugin; `Mod+W` on niri, `Mod+Shift+W` on Umbriel.
 - **Brave and Spotify:** the `brave-debloat` step writes managed policies to `/etc/brave/policies/managed/`; undo by deleting that file. Spotify comes with Spicetify (Sleek): open Spotify once, log in, then run `spicetify backup apply`.
 - **Japanese input:** `dots japanese` installs fcitx5 with Mozc; log in again, then `Ctrl+Space` toggles it.
-- **Login screen:** `dots qylock` installs the qylock SDDM themes (CachyOS and Fedora); `qylock-theme list | <name> | preview <name>` switches.
+- **Login screen:** on CachyOS, Arch and Fedora 44+ it is Noctalia Greeter (greetd), so login looks like the Noctalia lock screen; `DOTS_GREETER=sddm` keeps SDDM. Ubuntu and Kali use SDDM; `dots qylock` there installs the qylock themes (`qylock-theme list | <name> | preview <name>`).
 - **Virtual machines:** the `services` step installs QEMU/KVM, libvirt and virt-manager; `mkvm <name> <iso>` builds a UEFI VM, `cachyos-vm` fetches the latest CachyOS ISO. The `vm-tools` step installs guest tools inside a VM.
 - **Archives:** `extract file...` and `compress out.tar.zst files...`.
 

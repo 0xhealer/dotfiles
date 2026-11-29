@@ -43,7 +43,11 @@ setup_default_apps() {
     run env XDG_MENU_PREFIX="$prefix" kbuildsycoca6 --noincremental
   fi
   if has xdg-mime; then
-    run xdg-mime default thunar.desktop inode/directory
+    if has luciole && { wm_has niri || wm_has umbriel; }; then
+      run xdg-mime default dev.noctalia.luciole.desktop inode/directory
+    else
+      run xdg-mime default thunar.desktop inode/directory
+    fi
     run xdg-mime default kitty.desktop x-scheme-handler/terminal
     # Brave is the default browser (desktop file differs per package: brave-browser / brave-browser-beta / com.brave.Browser)
     if has xdg-settings; then

@@ -46,7 +46,7 @@
 
 # ── Apps (repeat=false for launchers) ───────────────────
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+E" = { action = "spawn thunar", repeat = false }
+"Mod+E" = { action = "spawn sh -c 'if command -v luciole >/dev/null; then exec luciole; else exec thunar; fi'", repeat = false }
 
 # ── Tabs ────────────────────────────────────────────────
 "Mod+Shift+A" = { action = "column-toggle-tabbed", repeat = false }

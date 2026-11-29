@@ -5,3 +5,4 @@ quickshell
 wl-clipboard
 xdg-desktop-portal-gnome
 fcitx5
+aur:luciole-git

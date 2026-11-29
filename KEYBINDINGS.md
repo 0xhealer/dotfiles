@@ -9,7 +9,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Shift+Slash` | show-hotkey-overlay |
 | `Mod+Return` | spawn "kitty" |
 | `Mod+B` | spawn "sh" "-c" "for b in brave-browser brave brave-bin firefox firefox-esr; do command... |
-| `Mod+E` | spawn "thunar" |
+| `Mod+E` | spawn "sh" "-c" "if command -v luciole >/dev/null; then exec luciole; else exec thunar;... |
 | `Mod+Space` | spawn "sh" "-c" "if command -v vicinae >/dev/null; then exec vicinae toggle; else exec ... |
 | `Mod+D` | spawn "sh" "-c" "if command -v vicinae >/dev/null; then exec vicinae toggle; else exec ... |
 | `Mod+Shift+D` | spawn "noctalia" "msg" "panel-toggle" "launcher" |
@@ -131,7 +131,7 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `Mod+Ctrl+BracketLeft` | window-consume-or-expel-left |
 | `Mod+Ctrl+BracketRight` | window-consume-or-expel-right |
 | `Mod+Return` | spawn kitty |
-| `Mod+E` | spawn thunar |
+| `Mod+E` | spawn sh -c 'if command -v luciole >/dev/null; then exec luciole; else exec thunar; fi' |
 | `Mod+Shift+A` | column-toggle-tabbed |
 | `Mod+Shift+B` | column-toggle-tab-bar |
 | `Mod+Shift+P` | column-move-tab-previous |

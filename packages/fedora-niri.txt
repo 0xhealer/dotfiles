@@ -5,3 +5,4 @@ wl-clipboard
 xdg-desktop-portal-gnome
 noctalia
 quickshell
+luciole-nightly
