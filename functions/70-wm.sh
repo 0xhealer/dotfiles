@@ -125,7 +125,7 @@ setup_noctalia() {
   link_config "$c/scripts/teams-mic" "$HOME/.local/bin/teams-mic"
   # the copy above reset the theme to the wallpaper; re-apply the palette you chose last time
   if ! is_dry; then
-    mode=ayu-mirage
+    mode=wallpaper
     [[ -f "$HOME/.config/noctalia/.palette-mode" ]] && mode="$(cat "$HOME/.config/noctalia/.palette-mode")"
     if [[ "$mode" == ayu-mirage || "$mode" == just-black ]]; then
       "$HOME/.local/bin/noctalia-palette" "$mode" >/dev/null 2>&1 || log_warn "could not apply the $mode palette"

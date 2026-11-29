@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # One switch for the colours of every app.
 #   theme ayu-mirage | wallpaper | toggle | status
-# ayu-mirage (default): fixed palette.
-# wallpaper: colours come from the current wallpaper (matugen on i3, matugen roles + Noctalia on niri).
+# ayu-mirage: fixed palette (default on i3).
+# wallpaper (default with Noctalia on niri and Umbriel): colours come from the current wallpaper (matugen on i3, matugen roles + Noctalia on niri).
 # What it drives: Noctalia (niri/sway), the matugen templates (i3, polybar, rofi, kitty, ghostty, dunst, dmenu, GTK, Qt,
 # btop, fzf, KDE) via wallpaper-set, and Neovim, Starship and the lock colour via theme-extras.
 set -Eeuo pipefail
@@ -12,6 +12,7 @@ modes="ayu-mirage wallpaper"
 
 current() {
   local m=ayu-mirage
+  [[ -f "$HOME/.config/noctalia/dotfiles.toml" ]] && m=wallpaper
   [[ -f "$cfg/mode" ]] && m="$(cat "$cfg/mode")"
   echo "$m"
 }

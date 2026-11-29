@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pick what colours the niri desktop: Ayu Mirage (default), Just Black or the wallpaper.
+# Pick what colours the niri desktop: the wallpaper (default), Ayu Mirage or Just Black.
 #   noctalia-palette ayu-mirage | just-black | wallpaper | toggle | status
 # Noctalia renders the active palette into niri, kitty, ghostty, GTK, Qt, VS Code, Brave, Obsidian, ...
 # so one switch recolours everything. The choice survives ./install.sh (it is re-applied after the copy).
@@ -40,7 +40,7 @@ PY
 }
 
 current() {
-  local m=ayu-mirage
+  local m=wallpaper
   [[ -f "$state" ]] && m="$(cat "$state")"
   echo "$m"
 }
@@ -91,7 +91,7 @@ PY
 
 case "${1:-status}" in
   wallpaper | ayu-mirage | just-black) apply "$1" ;;
-  toggle) case "$(current)" in ayu-mirage) apply just-black ;; *) apply ayu-mirage ;; esac ;;
+  toggle) case "$(current)" in wallpaper) apply ayu-mirage ;; ayu-mirage) apply just-black ;; *) apply wallpaper ;; esac ;;
   status) echo "palette: $(current)"; exit 0 ;;
   *) echo "usage: noctalia-palette ayu-mirage | just-black | wallpaper | toggle | status" >&2; exit 2 ;;
 esac

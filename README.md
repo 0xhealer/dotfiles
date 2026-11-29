@@ -71,7 +71,7 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 
 ## What is in it
 
-- **Theme:** Ayu Mirage everywhere. `theme ayu-mirage | wallpaper | toggle | status` recolours every app at once; `wallpaper` takes the colours from the current wallpaper (Linux).
+- **Theme:** Ayu Mirage on i3; on niri and Umbriel the colors follow the wallpaper by default (Noctalia and matugen). `theme ayu-mirage | wallpaper | toggle | status` recolours every app at once; `wallpaper` takes the colours from the current wallpaper (Linux).
 - **Font:** Maple Mono NF (SIL OFL) in `assets/fonts`. `font maple | ubuntu | list | status` switches it everywhere. Japanese and Korean glyphs come from Noto CJK (the `cjk-fonts` step).
 - **Desktop:** i3 on every distro; niri and Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | just-black | wallpaper`). `--wm=i3` skips the Wayland ones; all three are installed by default.
 - **File manager:** Luciole (Noctalia) on niri and Umbriel (`Mod+E`), Thunar on i3 and as the fallback.
