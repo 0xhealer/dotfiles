@@ -103,10 +103,10 @@
         "face": "Maple Mono NF",
         "size": 12
       },
-      "opacity": 100,
+      "opacity": 85,
       "padding": "8",
       "scrollbarState": "hidden",
-      "useAcrylic": false,
+      "useAcrylic": true,
       "adjustIndistinguishableColors": "always"
     },
     "list": [
