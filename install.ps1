@@ -85,11 +85,18 @@ if ($Preset) {
         $Modules = @($Modules | Select-Object -Unique)
     }
 }
-# on Windows a package is a module
-if ($Packages) { $Modules = @($Modules) + @($Packages | ForEach-Object { $_ -split ',' } | Where-Object { $_ }) }
+# On Windows a package is a module. The Linux package names are accepted too, so the same `dots --packages=...` line
+# works on both: names that differ map to their module, Linux-only ones (fish, tmux, kitty, yazi, ...) are skipped.
+$linuxNames = @{ 'nvim' = 'neovim'; 'maple-mono' = 'fonts'; 'cjk-fonts' = 'fonts'; 'pwsh' = 'shell'; 'powershell' = 'shell'; 'windows-terminal' = 'terminal'; 'code' = 'vscode' }
+if ($Packages) {
+    foreach ($p in @($Packages | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToLowerInvariant() })) {
+        if ($linuxNames.ContainsKey($p)) { $p = $linuxNames[$p] }
+        if ($known -contains $p) { $Modules = @($Modules) + @($p) } else { Write-Host "  [!] $p has no Windows module, skipping it" -ForegroundColor Yellow }
+    }
+}
 if ($Packages -and $known -contains 'prerequisites') { $Modules = @('prerequisites') + @($Modules) }
 
-$only = @($Modules | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToLowerInvariant() })
+$only = @($Modules | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToLowerInvariant() } | ForEach-Object { if ($linuxNames.ContainsKey($_)) { $linuxNames[$_] } else { $_ } } | Select-Object -Unique)
 $skipList = @($Skip | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToLowerInvariant() })
 
 foreach ($name in $only) {

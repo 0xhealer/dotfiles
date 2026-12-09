@@ -1,21 +1,19 @@
 # Port of bash/aliases.bash.
 # Set-Alias can't carry arguments in PowerShell (bash's `alias cp='cp -iv'`
 # has no direct equivalent) - everything with flags or logic is a function
-# instead. Confirmed against real pwsh 7.5.2: user-defined functions take
-# priority over any built-in alias of the same name, so shadowing ls/cp/rm
-# etc. is safe.
+# instead. A built-in alias of the same name wins over a function, so those
+# aliases are removed first (below).
 
 # ============================================================================
 # NAVIGATION
 # ============================================================================
-# gc, gcm, gp, gl, and h below collide with PowerShell's own built-in
-# aliases (Get-Content, Get-Command, Get-ItemProperty, Get-Location,
-# Get-History). Confirmed against real pwsh: aliases take precedence over
-# same-named functions (documented order is Alias > Function > Cmdlet >
-# Application), so without removing these first, typing "gl" would
-# silently run Get-Location instead of git log - not error, just silently
-# do the wrong thing. Removing them here, once, at profile load.
-Remove-Item Alias:gc, Alias:gcm, Alias:gp, Alias:gl, Alias:h -Force -ErrorAction SilentlyContinue
+# gc, gcm, gp, gl, h and ps (and ls when eza is installed) below collide with PowerShell's own
+# built-in aliases (Get-Content, Get-Command, Get-ItemProperty,
+# Get-Location, Get-History, Get-ChildItem, Get-Process). Aliases take precedence over same-named
+# functions (Alias > Function > Cmdlet > Application), so without removing
+# them first "gl" runs Get-Location instead of git log and "ls" never
+# reaches eza. Removed here, once, at profile load.
+Remove-Item Alias:gc, Alias:gcm, Alias:gp, Alias:gl, Alias:h, Alias:ps -Force -ErrorAction SilentlyContinue
 
 function .. { Set-Location .. }
 function ... { Set-Location ../.. }
@@ -30,6 +28,7 @@ function - { Set-Location - }
 # LS VARIANTS
 # ============================================================================
 if (Get-Command eza -ErrorAction SilentlyContinue) {
+    Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue   # or the built-in alias wins over the eza function
     function l { eza -l --group --color=always --group-directories-first @args }
     function ls { eza -al --group --header --icons --group-directories-first @args }
     function ll { eza -la --group --icons --group-directories-first @args }
@@ -52,9 +51,8 @@ else {
 # ============================================================================
 # FILE OPERATIONS
 # ============================================================================
-function cp { Copy-Item -Confirm @args }
-function mv { Move-Item -Confirm @args }
-function rm { Remove-Item -Confirm @args }
+# cp, mv and rm stay PowerShell's built-in aliases: -Confirm would ask for every single file, which cp -i / rm -I on
+# Linux do not
 
 function rf { Remove-Item -Recurse -Force @args }
 function mkdir { New-Item -ItemType Directory -Force -Verbose @args }
@@ -120,7 +118,7 @@ function v { nvim @args }
 function vv { nvim . }
 function vim { nvim @args }
 function vi { nvim @args }
-function e { micro @args }
+# e is Emacs (functions/emacs.ps1), as on Linux (fish e)
 function n { nano @args }
 
 function Edit-Profile { & (Get-Command $env:EDITOR -ErrorAction SilentlyContinue).Source $PROFILE }
