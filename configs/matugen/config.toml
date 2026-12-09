@@ -52,6 +52,11 @@ output_path = '~/.config/btop/themes/matugen.theme'
 input_path = '~/.config/matugen/templates/vscode-theme.json'
 output_path = '~/.vscode/extensions/dotfiles.ayu-mirage-theme/themes/ayu-mirage-color-theme.json'
 
+# VS Code Insiders (the CachyOS and Fedora default) keeps its extensions in a separate folder
+[templates.vscode_insiders]
+input_path = '~/.config/matugen/templates/vscode-theme.json'
+output_path = '~/.vscode-insiders/extensions/dotfiles.ayu-mirage-theme/themes/ayu-mirage-color-theme.json'
+
 [templates.fzf_sh]
 input_path = '~/.config/matugen/templates/fzf-colors.sh'
 output_path = '~/.config/matugen/generated/fzf-colors.sh'
