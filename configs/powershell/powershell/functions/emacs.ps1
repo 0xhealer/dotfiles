@@ -26,3 +26,18 @@ function emacs {
 }
 
 function e { emacs @args }
+
+# `doom emacs` runs Doom's own launcher, which writes "C:/Program Files/.../emacs.exe --init-directory ..." unquoted into
+# a temporary script, so it fails on any Emacs path with a space (doomemacs bin/doom-emacs). Doom lives in
+# %APPDATA%\.emacs.d, the folder Emacs loads by default, so the launcher adds nothing here: send `doom emacs` to the
+# emacs function above and every other verb (sync, doctor, upgrade, ...) to Doom unchanged.
+function doom {
+    if ($args.Count -gt 0 -and $args[0] -eq 'emacs') {
+        $rest = @($args | Select-Object -Skip 1)
+        emacs @rest
+        return
+    }
+    $bin = Get-Command doom -CommandType ExternalScript, Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $bin) { Write-Warning 'doom not found; run the emacs step: dots.cmd --packages=emacs'; return }
+    & $bin.Source @args
+}

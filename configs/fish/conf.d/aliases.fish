@@ -55,7 +55,6 @@ abbr -a v nvim
 abbr -a vv 'nvim .'
 alias vim nvim
 alias vi nvim
-alias e micro
 alias n nano
 abbr -a c clear
 abbr -a ff fastfetch

@@ -26,7 +26,7 @@ PACKAGES=(
   "git|dev|step:git|git|git|gitconfig and global ignore"
   "lazygit|dev|copy|lazygit|lazygit|lazygit config"
   "nvim|editor|step:neovim|nvim|neovim|Neovim IDE config"
-  "emacs|editor|step:emacs|emacs|emacs|Emacs config (Ayu Mirage, competitive programming)"
+  "emacs|editor|step:emacs|emacs|emacs|Doom Emacs (Vim keys, Ayu Mirage or Kanagawa Wave, LSP, magit, cp commands)"
   "vscode|editor|step:vscode|code|-|VS Code settings, keybindings, extensions"
   "kitty|terminal|step:terminal|kitty|kitty|kitty terminal"
   "ghostty|terminal|step:terminal|ghostty|ghostty|ghostty config and shader"

@@ -20,6 +20,7 @@ ITEMS=(
   yazi:yazi
   ghostty:terminal
   nvim:neovim
+  emacs:emacs
   kitty:terminal
   terminator:terminal
   git:git
@@ -44,6 +45,8 @@ item_paths() {
     yazi) echo "configs/yazi|$HOME/.config/yazi" ;;
     ghostty) echo "configs/ghostty|$HOME/.config/ghostty" ;;
     nvim) echo "configs/nvim|$HOME/.config/nvim" ;;
+    emacs) printf '%s
+' "configs/doom/init.el|$HOME/.config/doom/init.el" "configs/doom/config.el|$HOME/.config/doom/config.el" "configs/doom/packages.el|$HOME/.config/doom/packages.el" "configs/doom/cp.el|$HOME/.config/doom/cp.el" "configs/doom/themes/ayu-mirage-theme.el|$HOME/.config/doom/themes/ayu-mirage-theme.el" "configs/doom/themes/kanagawa-theme.el|$HOME/.config/doom/themes/kanagawa-theme.el" "configs/doom/cp/template.cpp|$HOME/.config/doom/cp/template.cpp" "configs/doom/cp/template.py|$HOME/.config/doom/cp/template.py" "configs/doom/cp/template.rs|$HOME/.config/doom/cp/template.rs" ;;
     kitty) echo "configs/kitty|$HOME/.config/kitty" ;;
     terminator) echo "configs/terminator|$HOME/.config/terminator" ;;
     git) echo "configs/git/gitconfig|$HOME/.gitconfig" ;;
@@ -62,6 +65,8 @@ item_paths() {
 # extra paths removed on uninstall that are generated, not copied (never compared)
 item_generated() {
   case "$1" in
+    # the Doom clone is only removed when it really is Doom (an own config in ~/.config/emacs stays)
+    emacs) if [[ -x "$HOME/.config/emacs/bin/doom" ]]; then echo "$HOME/.config/emacs"; fi ;;
     yazi) echo "$HOME/.config/yazi/flavors/dotfiles.yazi" ;;
     tmux) echo "$HOME/.tmux/plugins/tmux-which-key" ;;
   esac

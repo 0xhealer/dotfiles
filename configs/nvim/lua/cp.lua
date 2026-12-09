@@ -3,7 +3,7 @@
 --   :CPTest / <leader>pt   run every <name>[.N].in and compare with the matching .out (AC / WA / RE / TLE)
 --   :CPInput / <leader>pi  open <name>.in and <name>.out beside the code (create the cases here, paste from the problem page)
 --   :CPTemplate / <leader>pn  fill an empty buffer with the template (also automatic for new files under cp/, contest/, codeforces/, atcoder/, cses/, leetcode/)
--- C++ builds with -std=c++20 -O2 -DLOCAL and sanitizers on Linux. Same keys and behaviour as the Emacs setup (configs/emacs/cp.el).
+-- C++ builds with -std=c++20 -O2 -DLOCAL and sanitizers on Linux. Same keys and behaviour as the Emacs setup (configs/doom/cp.el).
 local M = {}
 local uv = vim.uv or vim.loop
 local is_win = vim.fn.has 'win32' == 1
