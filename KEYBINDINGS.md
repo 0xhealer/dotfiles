@@ -442,8 +442,6 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | Keys | Action |
 | --- | --- |
 | `-` | Open parent directory |
-| `<F5>` | CP: compile and run |
-| `<F6>` | CP: test all cases |
 | `Ctrl+a` | Select all |
 | `Ctrl+c` | Escape |
 | `Ctrl+d` | Half page down (centred) |
@@ -488,7 +486,6 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `force` | Italic (type inside) |
 | `force` | Italic selection |
 | `force` | Italic word |
-| `n` | CP  |
 | `n` | Harpoon: file  |
 | `n` | Next match (centred) |
 | `x` | Save |
@@ -563,10 +560,6 @@ Generated from the configs by `keybindings -m -r configs`; the same data is what
 | `tmux prefix` | Ctrl+a |
 | `tmux prefix Space` | which-key menu: every tmux action by letter |
 | `yazi ?` | every yazi key (built in) |
-| `F5 / <leader>pr (nvim, emacs)` | competitive programming: compile and run on <name>.in |
-| `F6 / <leader>pt` | test all <name>[.N].in against .out |
-| `F7 / <leader>pi` | open <name>.in / <name>.out |
-| `<leader>pn / M-x cp-template` | insert the template |
 | `nvim Ctrl+B / Ctrl+I (markdown)` | bold / italic: selection, word, or insert mode; again to remove |
 | `nvim <leader>? / <leader>fk / :Keys` | search every nvim keybinding (Telescope) |
 | `niri Mod+Shift+/` | hotkey overlay |

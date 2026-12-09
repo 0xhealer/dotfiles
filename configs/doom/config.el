@@ -129,7 +129,3 @@
 ;; Fish in the terminal; shell-file-name stays POSIX because Doom and Emacs expect that
 (setq vterm-shell (or (executable-find "fish") (getenv "SHELL")))
 
-;;; Competitive programming (cp.lua): F5 run, F6 test against the cases, F7 edit input
-(load! "cp")
-(setq cp-template-dir (expand-file-name "cp" doom-user-dir)
-      cp-build-dir (expand-file-name "cp-build" doom-cache-dir))

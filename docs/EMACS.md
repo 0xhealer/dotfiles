@@ -31,7 +31,6 @@
 | `<leader>xx` `xn` `xp` diagnostics | `SPC x x`, `SPC x n`, `SPC x p` |
 | `<leader>rs` substitute word | same |
 | `<leader>zz` zen, `<leader>zt` transparency | same (`SPC t T` also toggles transparency) |
-| `F5` / `F6` / `F7` competitive programming | same (`cp.el`) |
 | 2-space indent, scrolloff 10, no swap, trailing whitespace stripped on save | same |
 
 Doom keeps its own groups where Neovim differs: `SPC f` file, `SPC b` buffer, `SPC g` git (`SPC g g` magit), `SPC c` code, `SPC w` window, `SPC p` project, `SPC s` search, `SPC o` open, `SPC h` help (`SPC h t` tutorial, `SPC h k KEY`). Not copied: the harpoon slot keys (`<leader>1..9`), `<leader>p` paste (clashes with the project group), the Neovim debugger and test runner.
@@ -42,4 +41,3 @@ Doom keeps its own groups where Neovim differs: `SPC f` file, `SPC b` buffer, `S
 - `configs/doom/config.el`: theme, font, options, keys, transparency.
 - `configs/doom/packages.el`: extra packages (move-text) and disabled ones (evil-snipe).
 - `configs/doom/themes/ayu-mirage-theme.el` and `kanagawa-theme.el`: the two themes. `config.el` picks the one `theme` chose (`~/.config/theme/mode`) at startup; restart Emacs after `theme ...`. The colours are fixed; unlike Neovim they do not follow the wallpaper.
-- `configs/doom/cp.el` and `cp/`: competitive programming commands and templates.

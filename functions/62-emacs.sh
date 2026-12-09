@@ -15,7 +15,7 @@ fi
 # config first (Doom's installer then leaves it alone)
 doom_cfg="$HOME/.config/doom"
 c="$DOTS_ROOT/configs/doom"
-for f in init.el config.el packages.el cp.el themes/ayu-mirage-theme.el themes/kanagawa-theme.el cp/template.cpp cp/template.py cp/template.rs; do
+for f in init.el config.el packages.el themes/ayu-mirage-theme.el themes/kanagawa-theme.el; do
   link_config "$c/$f" "$doom_cfg/$f"
 done
 
@@ -49,7 +49,7 @@ fi
 # sync only when the config changed since the last sync (a sync takes minutes)
 stamp_dir="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
 stamp="$stamp_dir/doom.sync"
-want="$(cat "$c"/*.el "$c"/themes/*.el "$c"/cp/* 2>/dev/null | sha256sum | cut -d' ' -f1)"
+want="$(cat "$c"/*.el "$c"/themes/*.el 2>/dev/null | sha256sum | cut -d' ' -f1)"
 if ((fresh || resync)) || [[ "$(cat "$stamp" 2>/dev/null || true)" != "$want" ]]; then
   export PATH="$doom_dir/bin:$PATH"
   log_info "installing Doom Emacs packages, this takes several minutes (first run builds vterm and downloads about 100 packages)"

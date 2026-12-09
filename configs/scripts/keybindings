@@ -146,10 +146,6 @@ kb_notes() {
 tmux prefix	Ctrl+a
 tmux prefix Space	which-key menu: every tmux action by letter
 yazi ?	every yazi key (built in)
-F5 / <leader>pr (nvim, emacs)	competitive programming: compile and run on <name>.in
-F6 / <leader>pt	test all <name>[.N].in against .out
-F7 / <leader>pi	open <name>.in / <name>.out
-<leader>pn / M-x cp-template	insert the template
 nvim Ctrl+B / Ctrl+I (markdown)	bold / italic: selection, word, or insert mode; again to remove
 nvim <leader>? / <leader>fk / :Keys	search every nvim keybinding (Telescope)
 niri Mod+Shift+/	hotkey overlay

@@ -45,7 +45,7 @@ $initTmp = Join-Path ([IO.Path]::GetTempPath()) 'dots-doom-init.el'
 Get-Content -LiteralPath (Join-Path $src 'init.el') | Where-Object { $_ -notmatch '^\s*(vterm|tmux)\b' } | Set-Content -LiteralPath $initTmp -Encoding ASCII
 Copy-Config -Source $initTmp -Destination (Join-Path $cfg 'init.el')
 Remove-Item -LiteralPath $initTmp -Force -ErrorAction SilentlyContinue
-foreach ($f in 'config.el', 'packages.el', 'cp.el', 'themes\ayu-mirage-theme.el', 'themes\kanagawa-theme.el', 'cp\template.cpp', 'cp\template.py', 'cp\template.rs') {
+foreach ($f in 'config.el', 'packages.el', 'themes\ayu-mirage-theme.el', 'themes\kanagawa-theme.el') {
     Copy-Config -Source (Join-Path $src $f) -Destination (Join-Path $cfg $f)
 }
 
@@ -87,7 +87,7 @@ if (($env:Path -split ';') -notcontains $doomBinDir) { $env:Path += ";$doomBinDi
 # install or sync only when the config changed since the last run (a first install takes many minutes)
 $stampDir = Join-Path $env:LOCALAPPDATA 'dotfiles'
 $stamp = Join-Path $stampDir 'doom.sync'
-$want = ($src, (Join-Path $src 'themes'), (Join-Path $src 'cp') | ForEach-Object { Get-ChildItem -LiteralPath $_ -File | Sort-Object Name | Get-FileHash | ForEach-Object { $_.Hash } }) -join ''
+$want = ($src, (Join-Path $src 'themes') | ForEach-Object { Get-ChildItem -LiteralPath $_ -File | Sort-Object Name | Get-FileHash | ForEach-Object { $_.Hash } }) -join ''
 $have = if (Test-Path -LiteralPath $stamp) { (Get-Content -LiteralPath $stamp -Raw).Trim() } else { '' }
 if (-not (Test-DryRun) -and -not (Test-Command 'emacs')) { Write-Warn 'emacs is not on PATH yet; run `doom install` in a new terminal'; return }
 if ($fresh -or $resync -or $have -ne $want) {
