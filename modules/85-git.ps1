@@ -12,17 +12,21 @@ if (-not (Test-DryRun) -and (Test-Command 'git')) {
 }
 
 $localConfig = Join-Path $HOME '.gitconfig.local'
-if ($name -and $email -and -not (Test-Path $localConfig) -and -not (Test-DryRun)) {
-    "[user]`n    name = $name`n    email = $email`n" | Set-Content -Path $localConfig -Encoding ASCII
+$haveIdentity = (Test-Path $localConfig) -and (Select-String -LiteralPath $localConfig -Pattern '^\s*email\s*=' -Quiet)
+if ($name -and $email -and -not $haveIdentity -and -not (Test-DryRun) -and (Test-Command 'git')) {
+    $null = Invoke-Native { & git config --file $localConfig user.name $name }
+    $null = Invoke-Native { & git config --file $localConfig user.email $email }
     Write-Ok "identity saved to $localConfig"
-} elseif (-not (Test-Path $localConfig)) {
+} elseif (-not $haveIdentity) {
     Write-Info "no GIT_NAME/GIT_EMAIL given, using the identity in configs/git/gitconfig"
 }
 
 Copy-Config -Source (Get-RepoPath 'configs/git/gitconfig') -Destination (Join-Path $HOME '.gitconfig')
 
+# Windows line endings for checkouts on this machine. It goes in ~/.gitconfig.local (included last): writing it into
+# ~/.gitconfig made every run see a changed file, back it up and copy it again.
 if (-not (Test-DryRun) -and (Test-Command 'git')) {
-    $null = Invoke-Native { & git config --global core.autocrlf true }
+    $null = Invoke-Native { & git config --file $localConfig core.autocrlf true }
 }
 
 if (-not (Test-DryRun) -and (Test-Command 'gh')) {

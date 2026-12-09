@@ -1,6 +1,6 @@
 # Keep scripts LF regardless of the contributor's core.autocrlf: a CRLF
 # shebang line ("bash\r") makes the Linux installer fail to start, and the
-# shared .gitconfig sets autocrlf=true for the Windows leg.
+# Windows install sets autocrlf=true (in ~/.gitconfig.local).
 * text=auto eol=lf
 *.sh  text eol=lf
 *.ps1 text eol=lf
