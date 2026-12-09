@@ -352,12 +352,29 @@ function Backup-Item {
     Write-Info "backed up $Path -> $dest"
 }
 
+# True when every file of Source is in Destination with the same contents. Files only in Destination (Neovim's
+# nvim-pack-lock.json, caches) do not count, or a folder an app writes into would be replaced on every run.
+function Test-SameTree {
+    param([Parameter(Mandatory)][string]$Source, [Parameter(Mandatory)][string]$Destination)
+    if (-not (Test-Path -LiteralPath $Destination -PathType Container)) { return $false }
+    $src = (Resolve-Path -LiteralPath $Source).ProviderPath.TrimEnd('\', '/')
+    $dst = (Resolve-Path -LiteralPath $Destination).ProviderPath.TrimEnd('\', '/')
+    $a = @(Get-ChildItem -LiteralPath $src -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($src.Length) } | Sort-Object)
+    foreach ($rel in $a) {
+        if (-not (Test-Path -LiteralPath ($dst + $rel) -PathType Leaf)) { return $false }
+        if ((Get-FileHash -LiteralPath ($src + $rel)).Hash -ne (Get-FileHash -LiteralPath ($dst + $rel)).Hash) { return $false }
+    }
+    return $true
+}
+
 function Set-ConfigDir {
     param(
         [Parameter(Mandatory)][string]$Source,
         [Parameter(Mandatory)][string]$Destination
     )
     if (-not (Test-Path -LiteralPath $Source)) { throw "missing source: $Source" }
+    # a second run with nothing changed must not back up and recopy the whole folder
+    if (Test-SameTree -Source $Source -Destination $Destination) { Write-Info "up to date: $Destination"; return }
     Invoke-Dots -Description "mkdir $(Split-Path -Parent $Destination)" -Action {
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Destination) | Out-Null
     }

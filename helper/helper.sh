@@ -261,10 +261,18 @@ backup_path() {
   log_info "backed up $p -> $dest"
 }
 
+# same_tree SRC DST: every file of SRC is in DST with the same contents. Files only in DST (app state such as
+# Neovim's nvim-pack-lock.json) do not count, or a folder an app writes into would be replaced on every run.
+same_tree() {
+  local out
+  out="$(diff -rq "$1" "$2" 2>&1)" && return 0
+  ! grep -qvF "Only in ${2%/}" <<<"$out"
+}
+
 link_config() {
   local src="$1" dst="$2"
   [[ -e "$src" ]] || die "missing source: $src"
-  if [[ -e "$dst" && ! -L "$dst" ]] && diff -rq "$src" "$dst" >/dev/null 2>&1; then
+  if [[ -e "$dst" && ! -L "$dst" ]] && same_tree "$src" "$dst"; then
     log_info "up to date: $dst"
     return 0
   fi
