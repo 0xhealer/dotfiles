@@ -2,6 +2,12 @@
 ;; Doom Emacs modules. Run `doom sync` after changing this file; `doom doctor` shows what is missing.
 ;; Press SPC (leader) and wait: which-key lists every command. SPC SPC finds a file in the project.
 
+;; UTF-8 everywhere, also in the `doom` command-line tool (sync, install), which reads this file but not Doom's own
+;; UTF-8 setup. On Windows it otherwise uses the ANSI code page and stops to ask "Select coding system" when it writes
+;; a file with other characters.
+(set-language-environment "UTF-8")
+(prefer-coding-system 'utf-8)
+
 (doom! :input
 
        :completion

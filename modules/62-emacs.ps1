@@ -27,7 +27,11 @@ if (-not (Test-DryRun) -and -not (Test-Command 'emacs')) { Write-Warn 'emacs not
 # Doom Emacs. Emacs on Windows treats %APPDATA% as "~", so Doom lives in %APPDATA%\.emacs.d and its config in
 # %USERPROFILE%\.config\doom (DOOMDIR points there, same layout as Linux).
 $doomDir = Join-Path $env:APPDATA '.emacs.d'
-$doomBin = Join-Path (Join-Path $doomDir 'bin') 'doom.cmd'
+# Doom ships bin\doom.ps1 (older versions also had doom.cmd). Testing only for doom.cmd made every run treat a working
+# Doom as missing, move %APPDATA%\.emacs.d to the backup folder and clone it again.
+$doomBin = Join-Path (Join-Path $doomDir 'bin') 'doom.ps1'
+$doomInstalled = (Test-Path -LiteralPath (Join-Path $doomDir 'lisp\doom.el')) -and
+    ((Test-Path -LiteralPath $doomBin) -or (Test-Path -LiteralPath (Join-Path (Join-Path $doomDir 'bin') 'doom.cmd')))
 $cfg = Join-Path (Join-Path $HOME '.config') 'doom'
 $src = Get-RepoPath 'configs/doom'
 
@@ -48,8 +52,8 @@ foreach ($f in 'config.el', 'packages.el', 'cp.el', 'themes\ayu-mirage-theme.el'
 if (-not (Test-Command 'git')) { Write-Warn 'git is missing, cannot fetch Doom Emacs'; return }
 
 $fresh = $false
-if (-not (Test-Path -LiteralPath $doomBin)) {
-    # an older plain config lives here: it goes to the backup folder
+if (-not $doomInstalled) {
+    # no Doom here (an older plain config, or nothing): it goes to the backup folder
     Backup-Item -Path $doomDir
     Invoke-Dots -Description "git clone doomemacs -> $doomDir" -Action {
         & git clone --depth 1 --recurse-submodules --shallow-submodules --quiet https://github.com/doomemacs/doomemacs $doomDir
@@ -92,11 +96,18 @@ if ($fresh -or $resync -or $have -ne $want) {
     if (Test-DryRun) {
         Write-Info "[dry-run] doom $verb"
     } else {
-        $answers = Join-Path ([IO.Path]::GetTempPath()) 'dots-doom-yes.txt'
-        Set-Content -LiteralPath $answers -Value (1..200 | ForEach-Object { 'y' }) -Encoding ASCII
+        # -! accepts Doom's own yes/no prompts. Emacs's own prompts (such as "Select coding system (default utf-8)") get
+        # an empty line, which takes their default; answering them with "y" made the sync fail halfway and left Doom
+        # unable to start ("void-variable doom-modules").
+        $answers = Join-Path ([IO.Path]::GetTempPath()) 'dots-doom-answers.txt'
+        Set-Content -LiteralPath $answers -Value (1..200 | ForEach-Object { '' }) -Encoding ASCII
         try {
-            $doomArgs = if ($fresh) { @('install', '--no-config') } else { @('sync') }
-            $proc = Start-Process -FilePath $doomBin -ArgumentList $doomArgs -RedirectStandardInput $answers -NoNewWindow -PassThru -ErrorAction Stop
+            $doomArgs = if ($fresh) { @('-!', 'install', '--no-config') } else { @('-!', 'sync') }
+            # doom.ps1 is a script, so it runs through PowerShell (7 when installed, else Windows PowerShell)
+            $psExe = (Get-Command pwsh -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+            if (-not $psExe) { $psExe = (Get-Command powershell -ErrorAction Stop | Select-Object -First 1).Source }
+            $psArgs = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $doomBin + '"')) + $doomArgs
+            $proc = Start-Process -FilePath $psExe -ArgumentList $psArgs -RedirectStandardInput $answers -NoNewWindow -PassThru -ErrorAction Stop
             $null = $proc.Handle
             if (-not $proc.WaitForExit(40 * 60 * 1000)) {
                 try { & taskkill.exe /PID $proc.Id /T /F 2>&1 | Out-Null } catch { }

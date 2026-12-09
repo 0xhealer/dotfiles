@@ -54,10 +54,11 @@ if ((fresh || resync)) || [[ "$(cat "$stamp" 2>/dev/null || true)" != "$want" ]]
   export PATH="$doom_dir/bin:$PATH"
   log_info "installing Doom Emacs packages, this takes several minutes (first run builds vterm and downloads about 100 packages)"
   if ((fresh)); then
-    # every prompt is answered with yes (env file, nerd-icons font); our config is already in place
-    if run timeout 3000 "$doom_bin" install --no-config < <(yes); then ok=1; else ok=0; fi
+    # -! accepts Doom's yes/no prompts (env file, nerd-icons font); Emacs's own prompts get an empty line, i.e. their
+    # default (the coding system prompt). Our config is already in place.
+    if run timeout 3000 "$doom_bin" -! install --no-config < <(yes ''); then ok=1; else ok=0; fi
   else
-    if run timeout 3000 "$doom_bin" sync; then ok=1; else ok=0; fi
+    if run timeout 3000 "$doom_bin" -! sync < <(yes ''); then ok=1; else ok=0; fi
   fi
   if ((ok)); then
     is_dry || { mkdir -p "$stamp_dir"; printf '%s\n' "$want" >"$stamp"; }
