@@ -106,9 +106,13 @@
       :desc "Undo tree"           "u" #'vundo
       :desc "Bookmark file"       "a" #'bookmark-set
       :desc "chmod +x"            "X" #'my/chmod-x
-      :desc "Diagnostics list"    "x x" #'flycheck-list-errors
-      :desc "Next diagnostic"     "x n" #'flycheck-next-error
-      :desc "Previous diagnostic" "x p" #'flycheck-previous-error
+      ;; Doom binds SPC x to the scratch buffer (a command, not a prefix), so "x x" alone fails with "starts with
+      ;; non-prefix key x". :prefix-map turns SPC x into the diagnostics menu, as <leader>x in Neovim; the scratch
+      ;; buffer stays on Doom's SPC b x.
+      (:prefix-map ("x" . "diagnostics")
+       :desc "Diagnostics list"    "x" #'flycheck-list-errors
+       :desc "Next diagnostic"     "n" #'flycheck-next-error
+       :desc "Previous diagnostic" "p" #'flycheck-previous-error)
       :desc "Substitute word"     "r s" #'my/substitute-word
       :desc "Zen mode"            "z z" #'+zen/toggle
       :desc "Transparency"        "z t" #'my/transparency-toggle
