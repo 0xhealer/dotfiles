@@ -71,9 +71,9 @@ Packages come from `packages/windows.txt` (winget ids). Each is tried with winge
 
 ## What is in it
 
-- **Theme:** Ayu Mirage on i3; on niri and Umbriel the colors follow the wallpaper by default (Noctalia and matugen). `theme ayu-mirage | wallpaper | toggle | status` recolours every app at once; `wallpaper` takes the colours from the current wallpaper (Linux).
+- **Theme:** Ayu Mirage on i3; on niri and Umbriel the colors follow the wallpaper by default (Noctalia and matugen). `theme ayu-mirage | kanagawa | wallpaper | toggle | status` recolours every app at once; `kanagawa` is Kanagawa Wave (slightly darker background than stock), the second fixed palette, on Linux and Windows; `wallpaper` takes the colours from the current wallpaper (Linux). Windows Terminal is translucent (85%) with acrylic blur.
 - **Font:** Maple Mono NF (SIL OFL) in `assets/fonts`. `font maple | ubuntu | list | status` switches it everywhere. Japanese and Korean glyphs come from Noto CJK (the `cjk-fonts` step).
-- **Desktop:** i3 on every distro; niri and Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | just-black | wallpaper`). `--wm=i3` skips the Wayland ones; all three are installed by default.
+- **Desktop:** i3 on every distro; niri and Umbriel with Noctalia on CachyOS and Fedora (`noctalia-palette ayu-mirage | kanagawa | just-black | wallpaper`; by default Noctalia makes the colours from the wallpaper). `--wm=i3` skips the Wayland ones; all three are installed by default.
 - **File manager:** Luciole (Noctalia) on niri and Umbriel (`Mod+E`), Thunar on i3 and as the fallback.
 - **Keybindings:** identical across distros, see [KEYBINDINGS.md](KEYBINDINGS.md).
 - **Shell:** zsh, fish, bash and PowerShell share aliases, functions and a one-line session banner. `ghclone` and `ghcreate` wrap `gh` (run `gh auth login` first); repos go to `~/workspace/github`.
@@ -119,6 +119,7 @@ Most of this is other people's work that I configured or learned from. Thank you
 - **JellyDotFiles** and its author, for the Umbriel, Noctalia, herdr, fuzzel, foot and keyd setups I adapted.
 - **Noctalia** and **Umbriel** (the Noctalia project), the shell and the Wayland compositor.
 - **Ayu** (dempfi/ayu) for the Ayu Mirage palette, ported here to every app.
+- **Kanagawa** by rebelot ([kanagawa.nvim](https://github.com/rebelot/kanagawa.nvim), MIT) for the Kanagawa Wave palette and the Neovim colorscheme.
 - **Maple Mono** by subframe7536 ([maple-font](https://github.com/subframe7536/maple-font), SIL OFL), plus Ubuntu Nerd and Symbols Nerd from the [Nerd Fonts](https://www.nerdfonts.com/) project and Google's Noto CJK.
 - **qylock** by Darkkal44 ([qylock](https://github.com/Darkkal44/qylock)) for the SDDM login themes.
 - **tmux-which-key** by alexwforsythe, **yazi** by sxyazi and its plugin authors (compress, lin-decompress, mount), **Neovim**, **Starship**, **fastfetch**, **kitty**, **ghostty**, **foot**, **fuzzel**, **lazygit**, **mpv**, **keyd**.

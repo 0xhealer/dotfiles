@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # One switch for the colours of every app.
-#   theme ayu-mirage | wallpaper | toggle | status
-# ayu-mirage: fixed palette (default on i3).
+#   theme ayu-mirage | kanagawa | wallpaper | toggle | status
+# ayu-mirage: fixed palette (default on i3). kanagawa: Kanagawa Wave, the second fixed palette (slightly darker
+# background than stock).
 # wallpaper (default with Noctalia on niri and Umbriel): colours come from the current wallpaper (matugen on i3, matugen roles + Noctalia on niri).
 # What it drives: Noctalia (niri/sway), the matugen templates (i3, polybar, rofi, kitty, ghostty, dunst, dmenu, GTK, Qt,
 # btop, fzf, KDE) via wallpaper-set, and Neovim, Starship and the lock colour via theme-extras.
 set -Eeuo pipefail
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 cfg="$HOME/.config/theme"
-modes="ayu-mirage wallpaper"
+modes="ayu-mirage kanagawa wallpaper"
 
 current() {
   local m=ayu-mirage
@@ -45,7 +46,7 @@ apply() {
 }
 
 case "${1:-status}" in
-  ayu-mirage | wallpaper) apply "$1" ;;
+  ayu-mirage | kanagawa | wallpaper) apply "$1" ;;
   toggle)
     # cycle through the modes
     read -ra list <<<"$modes"
@@ -57,6 +58,6 @@ case "${1:-status}" in
     apply "$next"
     ;;
   status) echo "theme: $(current)"; exit 0 ;;
-  *) echo "usage: theme ayu-mirage | wallpaper | toggle | status" >&2; exit 2 ;;
+  *) echo "usage: theme ayu-mirage | kanagawa | wallpaper | toggle | status" >&2; exit 2 ;;
 esac
 echo "theme: $(current)"

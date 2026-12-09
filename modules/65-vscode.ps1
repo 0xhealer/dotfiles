@@ -13,6 +13,7 @@ Invoke-Dots -Description "install the Ayu Mirage theme -> $themeDir" -Action {
     New-Item -ItemType Directory -Force -Path (Join-Path $themeDir 'themes') | Out-Null
     Copy-Item -LiteralPath (Get-RepoPath 'configs/vscode-theme/package.json') -Destination $themeDir -Force
     Copy-Item -LiteralPath (Get-RepoPath 'configs/vscode-theme/themes/ayu-mirage-color-theme.json') -Destination (Join-Path $themeDir 'themes') -Force
+    Copy-Item -LiteralPath (Get-RepoPath 'configs/vscode-theme/themes/kanagawa-color-theme.json') -Destination (Join-Path $themeDir 'themes') -Force
 }
 
 Update-SessionPath

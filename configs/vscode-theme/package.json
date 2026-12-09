@@ -1,6 +1,6 @@
 {
   "name": "ayu-mirage-theme",
-  "displayName": "Ayu Mirage",
+  "displayName": "Ayu Mirage and Kanagawa Wave",
   "publisher": "dotfiles",
   "version": "1.0.0",
   "engines": {
@@ -15,6 +15,11 @@
         "label": "Ayu Mirage",
         "uiTheme": "vs-dark",
         "path": "./themes/ayu-mirage-color-theme.json"
+      },
+      {
+        "label": "Kanagawa Wave",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kanagawa-color-theme.json"
       }
     ]
   }

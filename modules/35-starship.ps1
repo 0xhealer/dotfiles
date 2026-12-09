@@ -27,7 +27,7 @@ if (-not (Test-DryRun)) {
         Write-Ok 'default theme moved to Ayu Mirage'
     }
     $mode = (Get-Content -LiteralPath $modeFile -Raw).Trim()
-    $palette = @{ 'ayu-mirage' = 'ayu_mirage' }[$mode]
+    $palette = @{ 'ayu-mirage' = 'ayu_mirage'; 'kanagawa' = 'kanagawa' }[$mode]
     $sp = Join-Path (Join-Path $HOME '.config') 'starship.toml'
     if ($palette -and (Test-Path -LiteralPath $sp)) {
         $utf8 = [System.Text.UTF8Encoding]::new($false)

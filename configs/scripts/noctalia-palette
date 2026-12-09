@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Pick what colours the niri desktop: the wallpaper (default), Ayu Mirage or Just Black.
-#   noctalia-palette ayu-mirage | just-black | wallpaper | toggle | status
+# Pick what colours the niri desktop: the wallpaper (default, Noctalia's own generator), Ayu Mirage, Kanagawa Wave
+# (slightly darker background than stock) or Just Black.
+#   noctalia-palette ayu-mirage | kanagawa | just-black | wallpaper | toggle | status
 # Noctalia renders the active palette into niri, kitty, ghostty, GTK, Qt, VS Code, Brave, Obsidian, ...
 # so one switch recolours everything. The choice survives ./install.sh (it is re-applied after the copy).
 set -Eeuo pipefail
@@ -50,6 +51,7 @@ apply() {
   [[ -f "$cfg" ]] || { echo "no $cfg, run ./install.sh desktop first" >&2; exit 1; }
   case "$mode" in
     ayu-mirage) name=AyuMirage ;;
+    kanagawa) name=Kanagawa ;;
     just-black) name=JustBlack ;;
     *) name= ;;
   esac
@@ -90,10 +92,10 @@ PY
 }
 
 case "${1:-status}" in
-  wallpaper | ayu-mirage | just-black) apply "$1" ;;
-  toggle) case "$(current)" in wallpaper) apply ayu-mirage ;; ayu-mirage) apply just-black ;; *) apply wallpaper ;; esac ;;
+  wallpaper | ayu-mirage | kanagawa | just-black) apply "$1" ;;
+  toggle) case "$(current)" in wallpaper) apply ayu-mirage ;; ayu-mirage) apply kanagawa ;; kanagawa) apply just-black ;; *) apply wallpaper ;; esac ;;
   status) echo "palette: $(current)"; exit 0 ;;
-  *) echo "usage: noctalia-palette ayu-mirage | just-black | wallpaper | toggle | status" >&2; exit 2 ;;
+  *) echo "usage: noctalia-palette ayu-mirage | kanagawa | just-black | wallpaper | toggle | status" >&2; exit 2 ;;
 esac
 
 echo "palette: $(current)"

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Render the matugen templates with the fixed Ayu Mirage palette instead of wallpaper colours.
+"""Render the matugen templates with a fixed palette instead of wallpaper colours: Ayu Mirage (default) or Kanagawa Wave.
 
   theme-render                     write every template to its output path from ~/.config/matugen/config.toml
   theme-render --out DIR NAME  render only the template files NAME... (basenames) into DIR (used to refresh the repo's fallbacks)
 
-wallpaper-set calls this instead of matugen unless ~/.config/matugen/.mode contains "wallpaper".
+wallpaper-set calls this instead of matugen unless ~/.config/theme/mode contains "wallpaper". The palette follows that file:
+"kanagawa" renders Kanagawa Wave, anything else Ayu Mirage. --palette ayu-mirage|kanagawa overrides it.
 """
 import os
 import re
@@ -26,6 +27,49 @@ AYU_MIRAGE = {
     "surface_container_highest": "#34455A",
     "outline": "#6E7C8F", "outline_variant": "#2D3445", "scrim": "#000000",
 }
+# Kanagawa Wave with a slightly darker background than stock (#181820 instead of sumiInk3 #1F1F28): surfaces step up
+# from it through the sumiInk tones, the accent is crystalBlue, springBlue the light blue, oniViolet the purple,
+# carpYellow the yellow, waveRed the red.
+KANAGAWA = {
+    "primary": "#7E9CD8", "on_primary": "#181820", "primary_container": "#223249",
+    "on_primary_container": "#7FB4CA", "primary_fixed": "#7E9CD8", "inverse_primary": "#E6C384",
+    "secondary": "#7FB4CA", "on_secondary_container": "#7FB4CA",
+    "tertiary": "#957FB8", "on_tertiary_container": "#957FB8", "tertiary_fixed": "#957FB8",
+    "tertiary_fixed_dim": "#957FB8",
+    "error": "#E46876", "on_error": "#181820", "on_error_container": "#E46876",
+    "surface": "#181820", "on_surface": "#DCD7BA", "on_surface_variant": "#C8C093",
+    "surface_container_lowest": "#14141A", "surface_container_low": "#1A1A22",
+    "surface_container": "#1F1F28", "surface_container_high": "#2A2A37",
+    "surface_container_highest": "#363646",
+    "outline": "#727169", "outline_variant": "#2A2A37", "scrim": "#14141A",
+}
+PALETTES = {"ayu-mirage": AYU_MIRAGE, "kanagawa": KANAGAWA}
+
+# The terminal templates keep 16 fixed ANSI colours (they do not follow the wallpaper). With Kanagawa they become
+# Kanagawa Wave's own ANSI colours: template colour -> Kanagawa colour, by slot 0-15.
+TERMINAL_TEMPLATES = ("kitty-colors.conf", "ghostty-colors")
+KANAGAWA_ANSI = {
+    "#1F2326": "#2A2A37", "#FF7D6C": "#C34043", "#9BAF84": "#76946A", "#F2C861": "#C0A36E",
+    "#8CA3B5": "#7E9CD8", "#C28FA3": "#957FB8", "#A6BAC0": "#6A9589", "#D2D0CB": "#C8C093",
+    "#9EA4AC": "#727169", "#FF9582": "#E82424", "#B3C49C": "#98BB6C", "#F7D98A": "#E6C384",
+    "#A6BACB": "#7FB4CA", "#D4A6B6": "#938AA9", "#BFD0D4": "#7AA89F", "#F7F4ED": "#DCD7BA",
+}
+
+
+def chosen_palette(args):
+    if "--palette" in args:
+        i = args.index("--palette")
+        name = args[i + 1] if i + 1 < len(args) else ""
+        del args[i:i + 2]
+    else:
+        try:
+            with open(os.path.expanduser("~/.config/theme/mode")) as f:
+                name = f.read().strip()
+        except OSError:
+            name = "ayu-mirage"
+    return PALETTES.get(name, AYU_MIRAGE)
+
+
 ROLES = AYU_MIRAGE
 TOKEN = re.compile(r"\{\{\s*colors\.(\w+)\.default\.(hex_stripped|hex|red|green|blue)\s*\}\}")
 
@@ -34,7 +78,7 @@ def sub(m):
     role, kind = m.groups()
     hexv = ROLES.get(role)
     if hexv is None:
-        sys.exit(f"theme-render: no Ayu Mirage colour for role '{role}'")
+        sys.exit(f"theme-render: no colour for role '{role}' in the fixed palette")
     h = hexv.lstrip("#")
     if kind == "hex":
         return "#" + h
@@ -47,13 +91,18 @@ def render(src, dst):
     text = open(src).read()
     if "{%" in text:
         sys.exit(f"theme-render: {src} uses matugen control blocks, not supported")
+    out = TOKEN.sub(sub, text)
+    if ROLES is KANAGAWA and os.path.basename(src) in TERMINAL_TEMPLATES:
+        out = re.sub(r"#[0-9A-Fa-f]{6}", lambda m: KANAGAWA_ANSI.get(m.group(0).upper(), m.group(0)), out)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w") as f:
-        f.write(TOKEN.sub(sub, text))
+        f.write(out)
 
 
 def main():
+    global ROLES
     args = sys.argv[1:]
+    ROLES = chosen_palette(args)
     if args[:1] == ["--out"]:
         out, names = args[1], args[2:]
         tdir = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "matugen", "templates")

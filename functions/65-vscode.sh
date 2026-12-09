@@ -86,7 +86,7 @@ case "$DOTS_CODE_BIN" in
 esac
 run mkdir -p "$ext_root/dotfiles.ayu-mirage-theme/themes"
 run cp "$DOTS_ROOT/configs/vscode-theme/package.json" "$ext_root/dotfiles.ayu-mirage-theme/package.json"
-run cp "$DOTS_ROOT/configs/vscode-theme/themes/ayu-mirage-color-theme.json" "$ext_root/dotfiles.ayu-mirage-theme/themes/"
+run cp "$DOTS_ROOT/configs/vscode-theme/themes/ayu-mirage-color-theme.json" "$DOTS_ROOT/configs/vscode-theme/themes/kanagawa-color-theme.json" "$ext_root/dotfiles.ayu-mirage-theme/themes/"
 
 if has "$DOTS_CODE_BIN"; then
   while IFS= read -r ext; do

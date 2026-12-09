@@ -18,7 +18,7 @@ Read this, then read the source. The source wins. Keep replies short; the owner 
 4. **Uninstall removes only what the tool owns**, and moves it to the backup first. Never `rm -rf` a user directory.
 5. **Every distro:** CachyOS, Fedora, Ubuntu, Debian and Kali. A package missing on one distro is skipped with a warning, not a failure. Check `packages/<distro>.txt` names (they differ).
 6. **Windows scripts:** ASCII only (Windows PowerShell 5.1 reads UTF-8 without BOM as ANSI); never call `exit` from `bootstrap.ps1` (it runs under `iex` and would close the terminal); long steps need a time limit and a progress line.
-7. **Theme:** Ayu Mirage `#1F2430` is the default; new coloured tools must follow `theme` (see `configs/scripts/theme-extras`) instead of hard-coding colours.
+7. **Theme:** Ayu Mirage `#1F2430` is the default, Kanagawa Wave (`theme kanagawa`, background `#181820`) the second fixed palette; new coloured tools must follow `theme` (see `configs/scripts/theme-extras`, and the palettes in `configs/scripts/theme-render`) instead of hard-coding colours.
 8. **Fonts:** Maple Mono NF is the default; `font <name>` switches all apps (`configs/scripts/font`).
 9. **No secrets:** tokens, keys, `.env`, Brave profiles and browser data never go in the repo.
 

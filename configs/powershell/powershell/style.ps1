@@ -16,6 +16,7 @@ function Set-PSReadLineTheme {
     $themes = @{
     }
     $themes['ayu-mirage'] = @{ Command = '#FFCD66'; Parameter = '#DFBFFF'; Operator = '#F29E74'; Keyword = '#FFA659'; String = '#D5FF80'; Number = '#DFBFFF'; Type = '#73D0FF'; Comment = '#6E7C8F'; Default = '#CCCAC2'; Error = '#FF6666'; Prediction = '#4B5567' }
+    $themes['kanagawa'] = @{ Command = '#D27E99'; Parameter = '#957FB8'; Operator = '#C8C093'; Keyword = '#7E9CD8'; String = '#E6C384'; Number = '#957FB8'; Type = '#7FB4CA'; Comment = '#727169'; Default = '#DCD7BA'; Error = '#E46876'; Prediction = '#54546D' }
     $t = $themes[$Mode]
     if (-not $t) { $t = $themes['ayu-mirage'] }
     function Rgb([string]$hex) {

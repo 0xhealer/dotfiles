@@ -41,7 +41,8 @@ case "${XDG_CURRENT_DESKTOP:-}" in
 esac
 ((restore)) && exit 0
 
-# Ayu Mirage is the default (see theme-render for the palette); put "wallpaper" in ~/.config/matugen/.mode to colour from the wallpaper instead
+# Ayu Mirage is the default (see theme-render for the palette, and for Kanagawa Wave with `theme kanagawa`); `theme wallpaper`
+# colours from the wallpaper instead
 mode=ayu-mirage
 for f in "$HOME/.config/theme/mode" "$HOME/.config/matugen/.mode"; do
   [[ -f "$f" ]] && { mode="$(cat "$f")"; break; }

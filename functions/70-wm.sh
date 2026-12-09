@@ -111,10 +111,11 @@ setup_noctalia() {
   # plugins that are not in the official or community sources yet are placed by hand
   run mkdir -p "$HOME/.local/share/noctalia/plugins"
   link_config "$c/noctalia/plugins/wallpaper-carousel" "$HOME/.local/share/noctalia/plugins/wallpaper-carousel"
-  # Ayu Mirage (default) and Just Black palettes, selectable with noctalia-palette
+  # Ayu Mirage, Kanagawa Wave and Just Black palettes, selectable with noctalia-palette (default: the wallpaper)
   run mkdir -p "$HOME/.config/noctalia/palettes"
   link_config "$c/noctalia/palettes/AyuMirage.json" "$HOME/.config/noctalia/palettes/AyuMirage.json"
   link_config "$c/noctalia/palettes/JustBlack.json" "$HOME/.config/noctalia/palettes/JustBlack.json"
+  link_config "$c/noctalia/palettes/Kanagawa.json" "$HOME/.config/noctalia/palettes/Kanagawa.json"
   ensure_executable "$c/scripts/noctalia-palette"
   link_config "$c/scripts/noctalia-palette" "$HOME/.local/bin/noctalia-palette"
   for s in theme theme-extras; do
@@ -127,9 +128,9 @@ setup_noctalia() {
   if ! is_dry; then
     mode=wallpaper
     [[ -f "$HOME/.config/noctalia/.palette-mode" ]] && mode="$(cat "$HOME/.config/noctalia/.palette-mode")"
-    if [[ "$mode" == ayu-mirage || "$mode" == just-black ]]; then
+    if [[ "$mode" == ayu-mirage || "$mode" == kanagawa || "$mode" == just-black ]]; then
       "$HOME/.local/bin/noctalia-palette" "$mode" >/dev/null 2>&1 || log_warn "could not apply the $mode palette"
-      log_info "palette: $mode (switch: noctalia-palette ayu-mirage | just-black | wallpaper)"
+      log_info "palette: $mode (switch: noctalia-palette ayu-mirage | kanagawa | just-black | wallpaper)"
     fi
   fi
   if has noctalia && ! noctalia config validate >/dev/null 2>&1; then

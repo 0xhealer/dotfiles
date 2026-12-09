@@ -1,15 +1,15 @@
-# theme ayu-mirage | status
+# theme ayu-mirage | kanagawa | status
 # Switches Windows Terminal, Starship, PSReadLine, Neovim and VS Code together. Default: ayu-mirage. (Wallpaper colours are Linux only.)
 function theme {
-    param([Parameter(Position = 0)][ValidateSet('ayu-mirage', 'wallpaper', 'status')][string]$Mode = 'status')
+    param([Parameter(Position = 0)][ValidateSet('ayu-mirage', 'kanagawa', 'wallpaper', 'status')][string]$Mode = 'status')
 
     $cfg = Join-Path $HOME '.config\theme'
     if ($Mode -eq 'status') { "theme: $(Get-ThemeMode)"; return }
-    if ($Mode -eq 'wallpaper') { Write-Warning 'wallpaper colours are Linux only (matugen/Noctalia); use ayu-mirage'; return }
+    if ($Mode -eq 'wallpaper') { Write-Warning 'wallpaper colours are Linux only (matugen/Noctalia); use ayu-mirage or kanagawa'; return }
 
-    $scheme = @{ 'ayu-mirage' = 'Ayu Mirage' }[$Mode]
-    $palette = @{ 'ayu-mirage' = 'ayu_mirage' }[$Mode]
-    $nvim = @{ 'ayu-mirage' = 'ayu-mirage' }[$Mode]
+    $scheme = @{ 'ayu-mirage' = 'Ayu Mirage'; 'kanagawa' = 'Kanagawa Wave' }[$Mode]
+    $palette = @{ 'ayu-mirage' = 'ayu_mirage'; 'kanagawa' = 'kanagawa' }[$Mode]
+    $nvim = @{ 'ayu-mirage' = 'ayu-mirage'; 'kanagawa' = 'kanagawa' }[$Mode]
 
     New-Item -ItemType Directory -Force -Path $cfg | Out-Null
     Set-Content -Path (Join-Path $cfg 'mode') -Value $Mode -NoNewline
@@ -33,10 +33,10 @@ function theme {
         [System.IO.File]::WriteAllText($sp, [regex]::Replace($t, '(?m)^palette\s*=\s*"[^"]*"', "palette = `"$palette`"", 1), [System.Text.UTF8Encoding]::new($false))
     }
 
-    # VS Code Insiders: the local Ayu Mirage theme
+    # VS Code Insiders: the local Ayu Mirage or Kanagawa Wave theme
     $vs = Join-Path $env:APPDATA 'Code - Insiders\User\settings.json'
     if (Test-Path $vs) {
-        $vsTheme = 'Ayu Mirage'
+        $vsTheme = $scheme
         $t = [System.IO.File]::ReadAllText($vs, [System.Text.UTF8Encoding]::new($false))
         $n = [regex]::Replace($t, '("workbench\.colorTheme"\s*:\s*)"[^"]*"', "`$1`"$vsTheme`"", 1)
         if ($n -ne $t) { [System.IO.File]::WriteAllText($vs, $n, [System.Text.UTF8Encoding]::new($false)) }
