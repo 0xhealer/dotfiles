@@ -76,7 +76,15 @@ TS_PARSERS = {
   'vimdoc',
   'yaml',
 }
-require('nvim-treesitter').install(TS_PARSERS)
+-- Install missing parsers after startup: the installer prints progress and build errors, and a message printed while
+-- the config loads ends in a "Press any key to continue" prompt. After VimEnter they go through noice instead.
+vim.api.nvim_create_autocmd('VimEnter', {
+  group = vim.api.nvim_create_augroup('user-treesitter-install', { clear = true }),
+  once = true,
+  callback = vim.schedule_wrap(function()
+    require('nvim-treesitter').install(TS_PARSERS)
+  end),
+})
 
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('user-treesitter-start', { clear = true }),

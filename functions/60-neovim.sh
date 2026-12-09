@@ -79,20 +79,17 @@ link_config "$DOTS_ROOT/configs/nvim" "$HOME/.config/nvim"
 link_config "$DOTS_ROOT/configs/clang/.clang-format" "$HOME/.clang-format"
 
 # install plugins, treesitter parsers and language servers now, so nvim is ready on the first launch
-for app in nvim; do
-  if is_dry; then
-    printf '    [dry-run] NVIM_APPNAME=%s nvim --headless "+runtime lua/bootstrap.lua"\n' "$app"
-  elif has nvim || [[ -x "$HOME/.local/bin/nvim" ]]; then
-    export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-    mkdir -p "$HOME/.cache"
-    log_info "preparing Neovim profile $app (plugins, treesitter parsers, language servers), this takes a few minutes"
-    if NVIM_APPNAME="$app" timeout 1200 nvim --headless "+runtime lua/bootstrap.lua" </dev/null >"$HOME/.cache/dotfiles-$app-bootstrap.log" 2>&1; then
-      log_ok "Neovim profile $app is ready"
-    else
-      log_warn "Neovim setup for $app did not finish (log: ~/.cache/dotfiles-$app-bootstrap.log); the rest installs on first launch, or run :TSRepair and :MasonToolsInstall"
-    fi
+if is_dry; then
+  printf '    [dry-run] nvim --headless "+runtime lua/bootstrap.lua"\n'
+elif has nvim || [[ -x "$HOME/.local/bin/nvim" ]]; then
+  export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+  mkdir -p "$HOME/.cache"
+  log_info "preparing Neovim (plugins, treesitter parsers, language servers), this takes a few minutes"
+  if NVIM_APPNAME=nvim timeout 1200 nvim --headless "+runtime lua/bootstrap.lua" </dev/null >"$HOME/.cache/dotfiles-nvim-bootstrap.log" 2>&1; then
+    log_ok "Neovim is ready"
   else
-    log_warn "nvim not found, skipping the Neovim bootstrap"
-    break
+    log_warn "Neovim setup did not finish (log: ~/.cache/dotfiles-nvim-bootstrap.log); the rest installs on first launch, or run :TSRepair and :MasonToolsInstall"
   fi
-done
+else
+  log_warn "nvim not found, skipping the Neovim bootstrap"
+fi

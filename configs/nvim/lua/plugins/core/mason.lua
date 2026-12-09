@@ -33,10 +33,10 @@ local tools = {
   'debugpy',
   'delve',
   'js-debug-adapter',
+  'gotestsum', -- Go test runner for neotest
+  'stylua',
+  'prettier',
 }
-for _, t in ipairs(vim.g.dots_mason_tools or {}) do
-  table.insert(tools, t)
-end
 if vim.fn.executable 'pwsh' == 1 then
   table.insert(tools, 'powershell-editor-services')
 end

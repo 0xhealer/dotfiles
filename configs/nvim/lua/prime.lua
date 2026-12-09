@@ -22,7 +22,9 @@ vim.keymap.set('n', 'Q', '<nop>')
 vim.keymap.set('n', '<leader>k', '<cmd>lnext<CR>zz', { desc = 'Next location' })
 vim.keymap.set('n', '<leader>j', '<cmd>lprev<CR>zz', { desc = 'Previous location' })
 vim.keymap.set('n', '<leader>rs', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = 'Substitute word under cursor' })
-vim.keymap.set('n', '<leader>X', '<cmd>!chmod +x %<CR>', { silent = true, desc = 'chmod +x this file' })
+if vim.fn.has 'unix' == 1 then -- no chmod on Windows
+  vim.keymap.set('n', '<leader>X', '<cmd>silent !chmod +x %<CR>', { desc = 'chmod +x this file' })
+end
 
 -- Jump to another project in tmux (needs the tmux-sessionizer script from this repo)
 if vim.env.TMUX then

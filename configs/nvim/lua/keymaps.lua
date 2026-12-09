@@ -37,16 +37,7 @@ for i = 1, 9 do
   end, 'Buffer ' .. i)
 end
 
--- Keep cursor centered while jumping search
-nmap('n', 'nzz')
-nmap('N', 'Nzz')
-
--- Keep cursor in place while joining lines with J
-nmap('J', 'mzJ`z')
-
--- Moving selected lines up and down
-vmap('J', ":m '>+1<CR>gv=gv")
-vmap('K', ":m '<-2<CR>gv=gv")
+-- n/N centring, J join and visual J/K line moves are in prime.lua
 
 -- Change the text under the cursor and be able to repeat it on every occurrence
 nmap('c*', '*Ncgn')

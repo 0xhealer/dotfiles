@@ -5,7 +5,16 @@ vim.opt.shortmess:append 'I'
 
 vim.o.number = true
 vim.o.relativenumber = true
-vim.o.cmdheight = 0
+-- cmdheight=0 makes any message printed while the config loads scroll the screen, and Neovim then waits for a key
+-- ("Press any key to continue" once noice is up). Keep one line during startup and hide it after VimEnter.
+vim.o.cmdheight = 1
+vim.api.nvim_create_autocmd('VimEnter', {
+  group = vim.api.nvim_create_augroup('user-cmdheight', { clear = true }),
+  once = true,
+  callback = function()
+    vim.o.cmdheight = 0
+  end,
+})
 vim.o.laststatus = 3
 vim.o.clipboard = 'unnamedplus'
 
@@ -69,19 +78,6 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     highlight! link StatusLineNC Comment
   ]],
 })
-
--- C: parse compiler output into the quickfix list on :make
-vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('user-c-make', { clear = true }),
-  pattern = { 'c', 'cpp' },
-  callback = function()
-    vim.opt_local.makeprg = 'make -B'
-    vim.opt_local.errorformat:append '%-G%.%#'
-  end,
-})
-
--- Treat .h files as C instead of C++
-vim.g.c_syntax_for_h = 1
 
 -- C / C++: :make works the same on Windows and Linux (no `make` needed on Windows)
 --   CMakeLists.txt -> cmake build in ./build (Ninja if present, exports compile_commands.json for clangd)

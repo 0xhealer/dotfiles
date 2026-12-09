@@ -51,8 +51,6 @@ end
 -- colorschemes written by `theme` (wallpaper mode) live here
 vim.opt.runtimepath:append(vim.fn.expand '~/.config/theme')
 
-vim.g.dots_mason_tools = { 'gotestsum', 'stylua', 'prettier' } -- Go test runner for neotest (stable on Windows)
-
 require 'keymaps'
 require 'settings'
 require 'plugins'
