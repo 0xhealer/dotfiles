@@ -64,7 +64,7 @@ order = [ "default" ]
     show_on_workspace_switch = false
     show_tooltip = true
     smart_auto_hide = false
-    start = [ "control-center", "group:g5", "group:g1", "active_window" ]
+    start = [ "control-center", "group:g1", "active_window" ]
     thickness = 34
     widget_spacing = 6
 
@@ -82,18 +82,6 @@ order = [ "default" ]
         members = [ "clock", "date" ]
         opacity = 0.5
         padding = 9.0
-
-        [[bar.default.capsule_group]]
-        accordion = true
-        accordion_direction = "end"
-        border = "surface_container_highest"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_container"
-        id = "g5"
-        members = [ "widget", "bar", "monitor" ]
-        opacity = 0.5
-        padding = 6.0
 
         [[bar.default.capsule_group]]
         accordion = false
@@ -232,7 +220,7 @@ magnification_scale = 1.2999999523162842
 main_axis_padding = 13
 margin_edge = 11
 margin_ends = 55
-pinned = [ "brave-browser", "obsidian", "kitty", "nvim", "spotify", "dev.noctalia.luciole" ]
+pinned = [ "brave-browser", "com.mitchellh.ghostty", "nvim", "dev.noctalia.luciole" ]
 position = "bottom"
 radius = 16
 radius_bottom_left = 16
@@ -590,18 +578,9 @@ scale = 1.0
     volume_output = true
     wifi = true
 
-[plugin_settings."type3demo/wallpaper-carousel"]
-wallpaper_dir = "~/Pictures/Wallpapers"
-
 [plugins]
 auto_update = "none"
-enabled = [
-    "noctalia/kaomoji",
-    "noctalia/umbriel-companion",
-    "thepunkoff/pomodoro",
-    "muhammadessam/umbriel-monitor-control",
-    "type3demo/wallpaper-carousel"
-]
+enabled = []
 
     [[plugins.source]]
     enabled = true
@@ -887,7 +866,7 @@ swap_pct_critical_threshold = 80.0
 [theme]
 builtin = "Ayu"
 community_palette = "Oxocarbon"
-custom_palette = "AyuMirage"
+custom_palette = "Kanagawa"
 mode = "dark"
 pure_black_dark = false
 shell_mode = "follow"
@@ -898,45 +877,16 @@ wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [
-        "btop",
-        "cava",
-        "emacs",
-        "foot",
         "gtk3",
         "gtk4",
-        "ghostty",
         "kcolorscheme",
-        "kitty",
         "luciole",
         "niri",
-        "qt",
-        "umbriel"
+        "qt"
     ]
-    community_ids = [
-        "claude-code",
-        "sonora",
-        "spicetify",
-        "brave",
-        "cressida",
-        "telegram",
-        "neovim",
-        "obsidian",
-        "vicinae",
-        "fastfetch",
-        "obs",
-        "fcitx5",
-        "bat",
-        "fzf",
-        "herdr",
-        "herdr-app",
-        "lazydocker",
-        "lazygit",
-        "starship",
-        "tmux",
-        "yazi"
-    ]
+    community_ids = []
     enable_builtin_templates = true
-    enable_community_templates = true
+    enable_community_templates = false
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
@@ -973,9 +923,6 @@ max_length = 172
 min_length = 80.0
 title_scroll = "on_hover"
 type = "active_window"
-
-[widget.bar]
-type = "noctalia/umbriel-companion:bar"
 
 [widget.battery]
 display_mode = "graphic"
@@ -1031,9 +978,6 @@ min_length = 80.0
 title_scroll = "on_hover"
 type = "media"
 
-[widget.monitor]
-type = "muhammadessam/umbriel-monitor-control:monitor"
-
 [widget.network]
 show_label = false
 type = "network"
@@ -1084,9 +1028,6 @@ type = "tray"
 [widget.volume]
 show_label = false
 type = "volume"
-
-[widget.widget]
-type = "thepunkoff/pomodoro:widget"
 
 [widget.workspaces]
 capsule = false

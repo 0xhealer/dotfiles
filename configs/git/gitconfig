@@ -1,50 +1,29 @@
 [user]
     name = 0xhealer
     email = 76742567+0xhealer@users.noreply.github.com
-
-# GitHub over HTTPS uses the gh login (gh auth login), so there is no password prompt
 [credential "https://github.com"]
     helper = !gh auth git-credential
-[credential "https://gist.github.com"]
-    helper = !gh auth git-credential
-
 [init]
     defaultBranch = main
-
 [core]
     editor = nvim
-    pager = less -FRX
     autocrlf = input
-
 [pull]
     rebase = true
-
 [push]
     autoSetupRemote = true
-
 [fetch]
     prune = true
-
 [rebase]
     autoStash = true
-
 [merge]
     conflictStyle = zdiff3
-
 [diff]
     algorithm = histogram
     colorMoved = default
-
-[rerere]
-    enabled = true
-
 [alias]
     st = status -sb
     lg = log --oneline --graph --decorate
-    last = log -1 HEAD --stat
-    unstage = reset HEAD --
-
-# Per-machine settings (identity, signing key, core.autocrlf on Windows) live in ~/.gitconfig.local. It is included
-# last, so anything set there overrides this file, and re-installing never touches it.
+# your own name, email or signing key: ~/.gitconfig.local
 [include]
     path = ~/.gitconfig.local

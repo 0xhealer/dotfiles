@@ -1,4 +1,0 @@
-# terminals stay opaque like the i3 setup; add blur = true and opacity = 0.85 here for glass
-[[window_rule]]
-match.app_id = "^(com.mitchellh.ghostty|kitty|foot)$"
-blur = false

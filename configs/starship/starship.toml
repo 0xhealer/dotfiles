@@ -1,309 +1,45 @@
-# palette: ayu_mirage (the `theme` command also writes a wallpaper palette)
-palette = "ayu_mirage"
+# Starship: one line, Kanagawa Wave colours
+add_newline = false
+format = "$directory$git_branch$git_status$c$nodejs$python$cmd_duration$line_break$character"
+palette = "kanagawa"
 
-# Line 1: time, user, host, dir, git branch, then EVERY language/toolchain
-# module Starship ships - each printing its full name + version (no icons).
-# Line 2: exit-status check/cross, then 癒 in place of the prompt char.
-format = """$time$username$hostname$directory$git_branch(using $nix_shell$c$cpp$golang$python$rust$nodejs${custom.lua_windows}${custom.lua_unix}$java$kotlin$scala$swift$php$ruby$perl$haskell$julia$zig$gradle$cobol$crystal$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran$gleam$mojo$nim$ocaml$odin$opa$purescript$raku$red$rlang$solidity$typst$vlang${custom.shell_sh_windows}${custom.shell_sh_unix}${custom.shell_ps1})$line_break$character"""
-
-[palettes.ayu_mirage]
-base = "#1F2430"
-mantle = "#1B1F29"
-crust = "#171B24"
-surface0 = "#242936"
-surface1 = "#2D3445"
-surface2 = "#34455A"
-overlay0 = "#6E7C8F"
-overlay1 = "#707A8C"
-overlay2 = "#8A9199"
-subtext0 = "#8A9199"
-subtext1 = "#B8B6AE"
-text = "#CCCAC2"
-red = "#F28779"
-maroon = "#FF6666"
-peach = "#FFA659"
-yellow = "#FFCD66"
-green = "#87D96C"
-teal = "#95E6CB"
-sky = "#5CCFE6"
-sapphire = "#73D0FF"
-blue = "#73D0FF"
-mauve = "#DFBFFF"
-lavender = "#DFBFFF"
-pink = "#F29E74"
-flamingo = "#F29E74"
-rosewater = "#CCCAC2"
-
-# Kanagawa Wave, slightly darker background than stock (theme kanagawa)
 [palettes.kanagawa]
-base = "#181820"
-mantle = "#16161D"
-crust = "#14141A"
-surface0 = "#1F1F28"
-surface1 = "#2A2A37"
-surface2 = "#363646"
-overlay0 = "#54546D"
-overlay1 = "#727169"
-overlay2 = "#C8C093"
-subtext0 = "#C8C093"
-subtext1 = "#DCD7BA"
-text = "#DCD7BA"
-red = "#E46876"
-maroon = "#C34043"
-peach = "#FFA066"
-yellow = "#E6C384"
-green = "#98BB6C"
-teal = "#7AA89F"
-sky = "#7FB4CA"
-sapphire = "#658594"
-blue = "#7E9CD8"
-mauve = "#957FB8"
-lavender = "#9CABCA"
-pink = "#D27E99"
-flamingo = "#D27E99"
-rosewater = "#DCD7BA"
-
-[time]
-disabled = false
-format = "[$time](bold subtext0) "
-time_format = "%R"
-
-[username]
-show_always = true
-format = "[$user](bold green)[ @ ](overlay1)"
-style_root = "bold red"
-
-[hostname]
-disabled = false
-format = "[$hostname](bold yellow)[ in ](overlay1)"
-ssh_only = false
-
-[directory]
-style = "bold sky"
-truncation_length = 3
-truncate_to_repo = false
-format = "[$path]($style) "
-
-[git_branch]
-format = '[\($branch\)]($style) '
-style = "bold red"
+blue = "#7e9cd8"
+green = "#98bb6c"
+yellow = "#e6c384"
+red = "#e82424"
+violet = "#957fb8"
+gray = "#727169"
 
 [character]
-success_symbol = '[](bold green) [癒](bold sapphire)'
-error_symbol = '[](bold red) [癒](bold sapphire)'
+success_symbol = "[❯](violet)"
+error_symbol = "[❯](red)"
 
-# --- Toolchain/language modules: full names and versions, no icons ---
-[nix_shell]
-format = "[Nix $state ]($style)"
+[directory]
 style = "bold blue"
+truncation_length = 3
+truncate_to_repo = true
 
-[golang]
-format = "[Go $version ]($style)"
-style = "bold sky"
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "green"
 
-[python]
-format = "[Python $version ]($style)"
-style = "bold yellow"
-
-[rust]
-format = "[Rust $version ]($style)"
-style = "bold peach"
-
-[nodejs]
-format = "[Node.js $version ]($style)"
-style = "bold green"
-
-[custom.lua_windows]
-detect_extensions = ["lua"]
-os = "windows"
-format = "[Lua ]($style)"
-style = "bold blue"
-
-[custom.lua_unix]
-detect_extensions = ["lua"]
-os = "unix"
-command = "lua -e \"print(_VERSION:match('[%d%.]+'))\""
-format = "[Lua ]($style)([$output ]($style))"
-style = "bold blue"
-
-[java]
-format = "[Java $version ]($style)"
-style = "bold red"
-
-[kotlin]
-format = "[Kotlin $version ]($style)"
-style = "bold mauve"
-
-[scala]
-format = "[Scala $version ]($style)"
-style = "bold red"
-
-[swift]
-format = "[Swift $version ]($style)"
-style = "bold peach"
-
-[php]
-format = "[PHP $version ]($style)"
-style = "bold lavender"
-
-[ruby]
-format = "[Ruby $version ]($style)"
-style = "bold red"
-
-[perl]
-format = "[Perl $version ]($style)"
-style = "bold sky"
-
-[haskell]
-format = "[Haskell $version ]($style)"
-style = "bold mauve"
-
-[julia]
-format = "[Julia $version ]($style)"
-style = "bold green"
-
-[zig]
-format = "[Zig $version ]($style)"
-style = "bold yellow"
-
-[gradle]
-format = "[Gradle $version ]($style)"
-style = "bold sky"
+[git_status]
+style = "yellow"
 
 [c]
-format = "[C $version ]($style)"
-style = "bold sky"
+format = "[$symbol($version )]($style)"
+style = "blue"
 
-[cpp]
-format = "[C++ $version ]($style)"
-style = "bold blue"
+[nodejs]
+format = "[$symbol($version )]($style)"
+style = "green"
 
-[cobol]
-format = "[COBOL $version ]($style)"
-style = "bold text"
+[python]
+format = "[$symbol$pyenv_prefix($version )]($style)"
+style = "yellow"
 
-[crystal]
-format = "[Crystal $version ]($style)"
-style = "bold text"
-
-[daml]
-format = "[Daml $version ]($style)"
-style = "bold peach"
-
-[dart]
-format = "[Dart $version ]($style)"
-style = "bold sky"
-
-[deno]
-format = "[Deno $version ]($style)"
-style = "bold text"
-
-[dotnet]
-format = "[.NET $version ]($style)"
-style = "bold mauve"
-
-[elixir]
-format = "[Elixir $version ]($style)"
-style = "bold mauve"
-
-[elm]
-format = "[Elm $version ]($style)"
-style = "bold sky"
-
-[erlang]
-format = "[Erlang $version ]($style)"
-style = "bold red"
-
-[fennel]
-format = "[Fennel $version ]($style)"
-style = "bold yellow"
-
-[fortran]
-format = "[Fortran $version ]($style)"
-style = "bold peach"
-
-[gleam]
-format = "[Gleam $version ]($style)"
-style = "bold sapphire"
-
-[mojo]
-format = "[Mojo $version ]($style)"
-style = "bold peach"
-
-[nim]
-format = "[Nim $version ]($style)"
-style = "bold yellow"
-
-[ocaml]
-format = "[OCaml $version ]($style)"
-style = "bold peach"
-
-[odin]
-format = "[Odin $version ]($style)"
-style = "bold sky"
-
-[opa]
-format = "[OPA $version ]($style)"
-style = "bold text"
-
-[purescript]
-format = "[PureScript $version ]($style)"
-style = "bold text"
-
-[raku]
-format = "[Raku $version ]($style)"
-style = "bold yellow"
-
-[red]
-format = "[Red $version ]($style)"
-style = "bold red"
-
-[rlang]
-format = "[R $version ]($style)"
-style = "bold blue"
-
-[solidity]
-format = "[Solidity $version ]($style)"
-style = "bold text"
-
-[typst]
-format = "[Typst $version ]($style)"
-style = "bold text"
-
-[vlang]
-format = "[V $version ]($style)"
-style = "bold sky"
-
-[custom.shell_sh_windows]
-detect_extensions = ["sh"]
-os = "windows"
-format = "[Bash ]($style)"
-style = "bold green"
-
-[custom.shell_sh_unix]
-detect_extensions = ["sh"]
-os = "unix"
-command = "bash --version | head -n1 | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' | head -n1"
-shell = ["bash", "--norc"]
-format = "([Bash $output ]($style))"
-style = "bold green"
-
-# Actually verified against a real pwsh binary this time (installed one
-# and traced it), not just a Linux fallback path. Two real bugs, now both
-# fixed:
-# 1. `command` was a second full "pwsh -NoProfile -Command ..." wrapped
-#    inside the shell that's already pwsh - redundant nesting.
-# 2. The real killer: when `shell` has explicit args, Starship does NOT
-#    append the "-" pwsh needs after -Command to tell it "read the
-#    command from stdin". Without it, pwsh hard-errors immediately with
-#    "A command must follow -Command" before ever seeing our command -
-#    confirmed via STARSHIP_LOG=trace, this is what "no logo" actually
-#    was. Fix: put "-" in `shell` explicitly, matching the pattern
-#    Starship's own test suite uses for this exact case.
-[custom.shell_ps1]
-detect_extensions = ["ps1"]
-command = "$PSVersionTable.PSVersion.ToString()"
-shell = ["pwsh", "-NoProfile", "-Command", "-"]
-ignore_timeout = true
-format = "([PowerShell $output ]($style))"
-style = "bold blue"
+[cmd_duration]
+min_time = 2000
+format = "[$duration]($style) "
+style = "gray"

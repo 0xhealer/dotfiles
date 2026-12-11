@@ -30,8 +30,8 @@ layout {
 
     focus-ring {
         width 2
-        active-color "#FFCC66"
-        inactive-color "#34455A"
+        active-color "#7E9CD8"
+        inactive-color "#2A2A37"
     }
 
     border {
@@ -39,7 +39,7 @@ layout {
     }
 }
 
-// HDMI-A-1 sits above eDP-1; eDP-1 is the main screen (focused at startup)
+// example monitor layout: change the names and modes to yours (niri msg outputs)
 output "HDMI-A-1" {
     mode "1920x1080@60.000"
     scale 1
@@ -67,10 +67,7 @@ hotkey-overlay {
 }
 
 spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
-spawn-at-startup "fcitx5" "-d"
-spawn-at-startup "sh" "-c" "exec $HOME/.local/bin/terminal-opacity session"
 spawn-at-startup "noctalia"
-spawn-at-startup "sh" "-c" "command -v vicinae >/dev/null && exec vicinae server"
 
 window-rule {
     geometry-corner-radius 6
@@ -80,24 +77,19 @@ window-rule {
     draw-border-with-background false
 }
 
-// translucency and blur live in transparency.kdl, toggled with Mod+Shift+T (niri-transparency)
-// @BLUR@
-
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    Mod+Return       { spawn "kitty"; }
+    Mod+Return       { spawn "ghostty"; }
     Mod+B { spawn "sh" "-c" "for b in brave-browser brave brave-bin firefox firefox-esr; do command -v \"$b\" >/dev/null && exec \"$b\"; done; exec xdg-open about:blank"; }
     Mod+E { spawn "sh" "-c" "if command -v luciole >/dev/null; then exec luciole; else exec thunar; fi"; }
-    Mod+Space       { spawn "sh" "-c" "if command -v vicinae >/dev/null; then exec vicinae toggle; else exec noctalia msg panel-toggle launcher; fi"; }
-    Mod+D           { spawn "sh" "-c" "if command -v vicinae >/dev/null; then exec vicinae toggle; else exec noctalia msg panel-toggle launcher; fi"; }
-    Mod+Shift+D     { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Space       { spawn "fuzzel"; }
+    Mod+D           { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+S           { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+Shift+V     { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+N           { spawn "noctalia" "msg" "notification-dnd-toggle"; }
     Mod+Shift+N     { spawn "noctalia" "msg" "notification-clear-active"; }
 
-    Mod+W       { spawn "sh" "-c" "noctalia msg panel-toggle type3demo/wallpaper-carousel:keys || { notify-send 'Wallpaper Carousel unavailable' 'enable the plugin in Noctalia, picked a random wallpaper instead'; exec noctalia msg wallpaper-random; }"; }
     Mod+Shift+W { spawn "noctalia" "msg" "wallpaper-random"; }
 
     Mod+Alt+L   { spawn "noctalia" "msg" "session" "lock"; }
@@ -177,10 +169,6 @@ binds {
     Mod+Equal   { set-column-width "+5%"; }
     Mod+V       { toggle-window-floating; }
     Mod+T       { toggle-column-tabbed-display; }
-    Mod+Ctrl+L  { spawn "sh" "-c" "exec $HOME/.local/bin/qylock-picker"; }
-    Mod+Shift+T { spawn "sh" "-c" "exec $HOME/.local/bin/niri-transparency toggle"; }
-    // block or allow Teams using the microphone (teams-mic)
-    Mod+Ctrl+M  { spawn "sh" "-c" "exec $HOME/.local/bin/teams-mic toggle"; }
 
     Print      { screenshot; }
     Ctrl+Print { screenshot-screen; }
@@ -188,4 +176,5 @@ binds {
     Mod+Shift+S { screenshot; }
 }
 
-// @NOCTALIA@
+// colours written by Noctalia from the wallpaper (the installer creates an empty one first)
+include "noctalia.kdl"

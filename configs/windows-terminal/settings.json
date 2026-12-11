@@ -1,144 +1,51 @@
 {
-  "$help": "https://aka.ms/terminal-documentation",
   "$schema": "https://aka.ms/terminal-profiles-schema",
-  "actions": [
-    {
-      "command": "find",
-      "id": "User.find"
-    },
-    {
-      "command": {
-        "action": "copy",
-        "singleLine": false
-      },
-      "id": "User.copy"
-    },
-    {
-      "command": "paste",
-      "id": "User.paste"
-    },
-    {
-      "command": {
-        "action": "splitPane",
-        "split": "auto",
-        "splitMode": "duplicate"
-      },
-      "id": "User.split"
-    },
-    {
-      "command": "togglePaneZoom",
-      "id": "User.zoom"
-    }
-  ],
-  "copyFormatting": "none",
-  "copyOnSelect": true,
   "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-  "firstWindowPreference": "defaultProfile",
-  "keybindings": [
-    {
-      "id": "User.copy",
-      "keys": "ctrl+shift+c"
-    },
-    {
-      "id": "User.paste",
-      "keys": "ctrl+shift+v"
-    },
-    {
-      "id": "User.split",
-      "keys": "alt+shift+d"
-    },
-    {
-      "id": "User.find",
-      "keys": "ctrl+shift+f"
-    },
-    {
-      "id": "User.zoom",
-      "keys": "ctrl+shift+z"
-    },
-    {
-      "id": null,
-      "keys": "alt+up"
-    },
-    {
-      "id": null,
-      "keys": "alt+down"
-    },
-    {
-      "id": null,
-      "keys": "alt+left"
-    },
-    {
-      "id": null,
-      "keys": "alt+right"
-    },
-    {
-      "id": null,
-      "keys": "alt+shift+up"
-    },
-    {
-      "id": null,
-      "keys": "alt+shift+down"
-    },
-    {
-      "id": null,
-      "keys": "alt+shift+left"
-    },
-    {
-      "id": null,
-      "keys": "alt+shift+right"
-    }
-  ],
-  "launchMode": "default",
-  "newTabMenu": [
-    {
-      "type": "remainingProfiles"
-    }
-  ],
+  "copyOnSelect": true,
+  "copyFormatting": "none",
   "profiles": {
     "defaults": {
-      "antialiasingMode": "cleartype",
-      "colorScheme": "Ayu Mirage",
-      "cursorShape": "bar",
+      "colorScheme": "Kanagawa Wave",
       "font": {
         "face": "Maple Mono NF",
         "size": 12
       },
+      "cursorShape": "bar",
       "opacity": 85,
-      "padding": "8",
-      "scrollbarState": "hidden",
       "useAcrylic": true,
-      "adjustIndistinguishableColors": "always"
+      "padding": "8",
+      "scrollbarState": "hidden"
     },
     "list": [
       {
-        "commandline": "pwsh.exe -NoLogo",
         "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-        "hidden": false,
         "name": "PowerShell",
-        "source": "Windows.Terminal.PowershellCore"
+        "commandline": "pwsh.exe -NoLogo",
+        "source": "Windows.Terminal.PowershellCore",
+        "hidden": false
       },
       {
-        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
         "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-        "hidden": false,
-        "name": "Windows PowerShell"
+        "name": "Windows PowerShell",
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "hidden": false
       },
       {
-        "commandline": "%SystemRoot%\\System32\\cmd.exe",
         "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
-        "hidden": false,
-        "name": "Command Prompt"
+        "name": "Command Prompt",
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "hidden": false
       }
     ]
   },
   "schemes": [
     {
       "name": "Kanagawa Wave",
-      "background": "#181820",
+      "background": "#1F1F28",
       "foreground": "#DCD7BA",
       "cursorColor": "#DCD7BA",
       "selectionBackground": "#2D4F67",
-      "black": "#2A2A37",
+      "black": "#16161D",
       "red": "#C34043",
       "green": "#76946A",
       "yellow": "#C0A36E",
@@ -154,36 +61,27 @@
       "brightPurple": "#938AA9",
       "brightCyan": "#7AA89F",
       "brightWhite": "#DCD7BA"
-    },
-    {
-      "name": "Ayu Mirage",
-      "background": "#1F2430",
-      "foreground": "#CCCAC2",
-      "cursorColor": "#FFCC66",
-      "selectionBackground": "#34455A",
-      "black": "#171B24",
-      "red": "#F28273",
-      "green": "#87D96C",
-      "yellow": "#FCCA60",
-      "blue": "#6ACDFF",
-      "purple": "#DDBBFF",
-      "cyan": "#93E2C8",
-      "white": "#C7C7C7",
-      "brightBlack": "#686868",
-      "brightRed": "#F28779",
-      "brightGreen": "#D5FF80",
-      "brightYellow": "#FFCD66",
-      "brightBlue": "#73D0FF",
-      "brightPurple": "#DFBFFF",
-      "brightCyan": "#95E6CB",
-      "brightWhite": "#FFFFFF"
     }
   ],
-  "alwaysShowTabs": true,
-  "showTabsInTitlebar": true,
-  "tabWidthMode": "equal",
-  "theme": "dark",
-  "themes": [],
-  "useAcrylicInTabRow": true,
-  "warning.confirmCloseAllTabs": false
+  "actions": [
+    {
+      "command": {
+        "action": "splitPane",
+        "split": "auto",
+        "splitMode": "duplicate"
+      },
+      "keys": "alt+shift+d"
+    },
+    {
+      "command": {
+        "action": "copy",
+        "singleLine": false
+      },
+      "keys": "ctrl+shift+c"
+    },
+    {
+      "command": "paste",
+      "keys": "ctrl+shift+v"
+    }
+  ]
 }

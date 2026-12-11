@@ -1,6 +1,0 @@
-# web
-[[window_rule]]
-match.app_id = "^(brave-browser|brave-browser-.*|brave)$"
-focus_on_activate = true
-match.is_alone = true
-default_maximize = true

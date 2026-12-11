@@ -1,3 +1,0 @@
-[[window_rule]]
-match.app_id = "^(discord|cressida|org.telgram.desktop)$"
-default_workspace = "chat"

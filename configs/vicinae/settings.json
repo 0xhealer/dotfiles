@@ -1,9 +1,0 @@
-{
-  "close_on_focus_loss": true,
-  "launcher_window": {
-    "opacity": 1.0,
-    "blur": {
-      "enabled": false
-    }
-  }
-}

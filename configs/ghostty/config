@@ -1,39 +1,17 @@
-minimum-contrast = 4.5
+# Ghostty: Kanagawa Wave, Maple Mono, slightly translucent
+theme = Kanagawa Wave
+font-family = Maple Mono NF
 font-size = 14
-
-config-file = ?~/.config/matugen/generated/ghostty-colors
-
-background-opacity = 1
-background-blur = false
-# written by terminal-opacity: opaque by default (screenshots), translucent on i3 only after Super+Shift+T
-config-file = ?~/.config/theme/terminal-opacity.ghostty
-
-# smooth cursor trail (Ghostty 1.2+); delete these two lines for a plain cursor, it costs a little GPU
-custom-shader = shaders/cursor-trail.glsl
-custom-shader-animation = always
+background-opacity = 0.92
+background-blur = true
 
 window-padding-x = 8
 window-padding-y = 8
 window-decoration = none
-gtk-titlebar = false
 window-save-state = never
 confirm-close-surface = false
-
 cursor-style = bar
 cursor-style-blink = false
 copy-on-select = clipboard
 mouse-hide-while-typing = true
-scrollback-limit = 10000000
-
-shell-integration = detect
 shell-integration-features = cursor,sudo,title
-
-gtk-single-instance = true
-auto-update = off
-
-keybind = ctrl+shift+equal=increase_font_size:1
-keybind = ctrl+shift+minus=decrease_font_size:1
-keybind = ctrl+shift+backspace=reset_font_size
-
-# font comes from `font <name>`
-config-file = ?~/.config/theme/ghostty-font
