@@ -59,48 +59,25 @@ require_user() {
   fi
 }
 
+# DOTS_DISTRO: cachyos (Arch too), fedora or kali; DOTS_FAMILY: arch, fedora or debian
 detect_platform() {
   [[ -n "${DOTS_DISTRO:-}" ]] && return 0
-  [[ "$(uname -s)" == Linux ]] || die "dots supports Linux only. Use install.ps1 on Windows."
-  [[ -r "$DOTS_OS_RELEASE" ]] || die "Cannot read $DOTS_OS_RELEASE"
-
-  local id like ver
+  [[ "$(uname -s)" == Linux ]] || die "dots is for Linux. On Windows run dots.cmd"
+  [[ -r "$DOTS_OS_RELEASE" ]] || die "cannot read $DOTS_OS_RELEASE"
+  local id like
   # shellcheck disable=SC1090
   id="$(. "$DOTS_OS_RELEASE" && printf '%s' "${ID:-}")"
   # shellcheck disable=SC1090
   like="$(. "$DOTS_OS_RELEASE" && printf '%s' "${ID_LIKE:-}")"
-  # shellcheck disable=SC1090
-  ver="$(. "$DOTS_OS_RELEASE" && printf '%s' "${VERSION_ID:-}")"
-
-  DOTS_EXTRA_DE=""
   case " $id $like " in
-    *" kali "*) DOTS_DISTRO=kali DOTS_FAMILY=debian DOTS_WM=i3 DOTS_EXTRA_DE=kde ;;
-    *" cachyos "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri umbriel}" ;;
-    *" fedora "*) DOTS_DISTRO=fedora DOTS_FAMILY=fedora DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri umbriel}" ;;
-    *" arch "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch DOTS_WM=i3 DOTS_WMS="${DOTS_WMS:-i3 niri umbriel}" ;;
-    *" ubuntu "* | *" debian "*) DOTS_DISTRO=ubuntu DOTS_FAMILY=debian DOTS_WM=i3 DOTS_EXTRA_DE=gnome ;;
-    *) die "Unsupported distribution: ID=$id ID_LIKE=$like" ;;
+    *" kali "*) DOTS_DISTRO=kali DOTS_FAMILY=debian ;;
+    *" cachyos "* | *" arch "*) DOTS_DISTRO=cachyos DOTS_FAMILY=arch ;;
+    *" fedora "*) DOTS_DISTRO=fedora DOTS_FAMILY=fedora ;;
+    *) die "unsupported distribution: ID=$id ID_LIKE=$like (CachyOS/Arch, Fedora and Kali are supported)" ;;
   esac
-
-  # every desktop that gets installed: i3 on every distro, plus niri (with Noctalia) on CachyOS and Fedora only.
-  # Ubuntu keeps GNOME and Kali keeps KDE as extra sessions (DOTS_EXTRA_DE). Override with DOTS_WMS="i3".
-  DOTS_WMS="${DOTS_WMS:-$DOTS_WM}"
-  [[ "$DOTS_WMS" == none ]] && DOTS_WMS=""
-  DOTS_OS_ID="$id"
-  DOTS_OS_VERSION_ID="$ver"
   DOTS_PKG_FILE="$DOTS_ROOT/packages/$DOTS_DISTRO.txt"
-  DOTS_ARCH="$(uname -m)"
-  if [[ "$DOTS_DISTRO" == cachyos || "$DOTS_DISTRO" == fedora ]]; then
-    DOTS_CODE_BIN=code-insiders DOTS_CODE_DIR="Code - Insiders" DOTS_CODE_EXT=.vscode-insiders
-  else
-    DOTS_CODE_BIN=code DOTS_CODE_DIR=Code DOTS_CODE_EXT=.vscode
-  fi
-  export DOTS_CODE_BIN DOTS_CODE_DIR DOTS_CODE_EXT
-  export DOTS_DISTRO DOTS_FAMILY DOTS_WM DOTS_WMS DOTS_EXTRA_DE DOTS_OS_ID DOTS_OS_VERSION_ID DOTS_PKG_FILE DOTS_ARCH
+  export DOTS_DISTRO DOTS_FAMILY DOTS_PKG_FILE
 }
-
-# wm_has i3: true when that desktop is part of this install (DOTS_WMS)
-wm_has() { [[ " ${DOTS_WMS:-$DOTS_WM} " == *" $1 "* ]]; }
 
 pkg_list() {
   sed -e 's/#.*$//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"
@@ -111,22 +88,6 @@ pkg_refresh() {
     debian) sudo_run apt-get update ;;
     arch) sudo_run pacman -Syu --noconfirm ;;
     fedora) sudo_run dnf makecache ;;
-  esac
-}
-
-pkg_upgrade() {
-  case "$DOTS_FAMILY" in
-    debian) sudo_run env DEBIAN_FRONTEND=noninteractive apt-get upgrade -y ;;
-    arch) sudo_run pacman -Syu --noconfirm ;;
-    fedora) sudo_run dnf upgrade -y --refresh ;;
-  esac
-}
-
-pkg_installed() {
-  case "$DOTS_FAMILY" in
-    debian) dpkg -s "$1" >/dev/null 2>&1 ;;
-    arch) pacman -Qi "$1" >/dev/null 2>&1 ;;
-    fedora) rpm -q "$1" >/dev/null 2>&1 ;;
   esac
 }
 
@@ -261,8 +222,8 @@ backup_path() {
   log_info "backed up $p -> $dest"
 }
 
-# same_tree SRC DST: every file of SRC is in DST with the same contents. Files only in DST (app state such as
-# Neovim's nvim-pack-lock.json) do not count, or a folder an app writes into would be replaced on every run.
+# link_config SRC DST: copy SRC to DST (file or folder), backing up whatever was there. Files that exist only in
+# DST (app state such as Neovim's plugin lockfile) do not count as a difference.
 same_tree() {
   local out
   out="$(diff -rq "$1" "$2" 2>&1)" && return 0
@@ -276,15 +237,6 @@ link_config() {
     log_info "up to date: $dst"
     return 0
   fi
-  run mkdir -p "$(dirname "$dst")"
-  backup_path "$dst"
-  run cp -a "$src" "$dst"
-  log_ok "copied $dst"
-}
-
-copy_config() {
-  local src="$1" dst="$2"
-  [[ -e "$src" ]] || die "missing source: $src"
   run mkdir -p "$(dirname "$dst")"
   backup_path "$dst"
   run cp -a "$src" "$dst"
@@ -309,41 +261,4 @@ github_asset_url() {
 
 version_ge() {
   [[ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n1)" == "$2" ]]
-}
-
-program_version() {
-  "$1" --version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1
-}
-
-deb_arch() {
-  case "$(uname -m)" in
-    x86_64) printf 'amd64' ;;
-    aarch64 | arm64) printf 'arm64' ;;
-    *) uname -m ;;
-  esac
-}
-
-ensure_executable() {
-  local f
-  for f in "$@"; do
-    if [[ -e "$f" && ! -x "$f" ]]; then run chmod +x "$f"; fi
-  done
-  return 0
-}
-
-write_root_file() {
-  local path="$1" content="$2"
-  if is_dry; then
-    printf '    [dry-run] write %s\n' "$path"
-    return 0
-  fi
-  if ((EUID == 0)); then
-    printf '%s\n' "$content" >"$path"
-  else
-    printf '%s\n' "$content" | sudo tee "$path" >/dev/null
-  fi
-}
-
-standard_dirs() {
-  run mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.local/opt" "$HOME/Pictures" "$HOME/workspace/github"
 }

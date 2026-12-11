@@ -1,7 +1,7 @@
 # One-line install for Windows (run in PowerShell, not as administrator; it asks for rights itself):
 #   irm https://raw.githubusercontent.com/0xhealer/dotfiles/main/bootstrap.ps1 | iex
 # With options (a preset, modules, a dry run), set DOTS_ARGS first:
-#   $env:DOTS_ARGS = '--preset=general'; irm https://raw.githubusercontent.com/0xhealer/dotfiles/main/bootstrap.ps1 | iex
+#   $env:DOTS_ARGS = '-Preset editor'; irm https://raw.githubusercontent.com/0xhealer/dotfiles/main/bootstrap.ps1 | iex
 # It fetches the repo to ~\.dotfiles, then runs dots.cmd with your options (none = the full Windows install).
 # Env: DOTS_REPO (0xhealer/dotfiles), DOTS_BRANCH (main), DOTS_HOME (~\.dotfiles), DOTS_NO_RUN=1 (fetch only).
 # No 'exit' on purpose: this runs inside iex, and exit would close your terminal.
@@ -52,7 +52,7 @@ function Invoke-DotsBootstrap {
     if (-not (Test-Path -LiteralPath (Join-Path $dest 'dots.cmd'))) { throw "dots.cmd not found in $dest" }
 
     if ($env:DOTS_NO_RUN -eq '1') {
-        Write-Host "  fetched to $dest. Next: $dest\dots.cmd --list-packages  |  --preset=general"
+        Write-Host "  fetched to $dest. Next: $dest\dots.cmd   (or -Presets, -List, -DryRun)"
         return
     }
     $dotsArgs = @()

@@ -1,31 +1,32 @@
 $ErrorActionPreference = 'Stop'
 . (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'helper') 'helper.ps1')
 
+# Neovim 0.13+ with configs/nvim, the TypeScript and Python language servers, and its plugins
 Write-Step 'Neovim'
-
 Update-SessionPath
-if (-not (Test-DryRun)) {
-    if (-not (Test-Command 'nvim')) { Write-Warn 'nvim not on PATH yet; restart the terminal after installation' }
-    if (-not (Test-Command 'clang') -and -not (Test-Command 'gcc')) { Write-Warn 'no C compiler on PATH; treesitter parsers need clang (Build Tools LLVM component, see modules/05-buildtools.ps1)' }
-    # Neovim runs terminals and :! through pwsh; the config also adds C:\Program Files\PowerShell\7 to its own PATH
-    if (-not (Test-Command 'pwsh') -and -not (Test-Path (Join-Path $env:ProgramFiles 'PowerShell\7\pwsh.exe'))) {
-        Write-Warn 'PowerShell 7 (pwsh) not found; run: winget install --id Microsoft.PowerShell --source winget (Neovim falls back to Windows PowerShell 5.1)'
-    }
-    foreach ($tool in 'go', 'cargo', 'python', 'npm') {
-        if (-not (Test-Command $tool)) { Write-Warn "$tool not on PATH; its Neovim language server cannot install until it is (restart the terminal)" }
-    }
 
-    if (-not (Test-Command 'tree-sitter')) {
-        if (Test-Command 'npm') {
-            # Invoke-Native: Windows PowerShell 5.1 turns npm's stderr warnings into terminating errors under Stop
-            $code = Invoke-Native { & npm install -g tree-sitter-cli }
-            if ($code -ne 0) { Write-Warn 'npm install tree-sitter-cli failed' }
-        } else {
-            Write-Warn 'npm not found; tree-sitter-cli not installed'
+if (-not (Test-DryRun)) {
+    if (-not (Test-Command 'nvim')) {
+        Write-Warn 'nvim is not on PATH yet: restart the terminal after the packages module'
+    } else {
+        $ver = (& nvim --version | Select-Object -First 1) -replace '^NVIM v', ''
+        if ([version]($ver -replace '[^0-9.].*$', '') -lt [version]'0.13') { Write-Warn "Neovim $ver is too old for this config (needs 0.13): winget upgrade Neovim.Neovim" }
+    }
+    if (Test-Command 'npm') {
+        if (-not (Test-Command 'typescript-language-server') -or -not (Test-Command 'basedpyright-langserver')) {
+            $code = Invoke-Native { & npm install -g typescript typescript-language-server basedpyright }
+            if ($code -ne 0) { Write-Warn 'npm could not install the TypeScript and Python language servers' }
         }
+    } else {
+        Write-Warn 'npm not on PATH yet: restart the terminal and run dots.cmd neovim for the TypeScript and Python servers'
     }
 }
 
 Set-ConfigDir -Source (Get-RepoPath 'configs/nvim') -Destination (Join-Path $env:LOCALAPPDATA 'nvim')
-Copy-Config -Source (Get-RepoPath 'configs/clang/.clang-format') -Destination (Join-Path $env:USERPROFILE '.clang-format')
-Write-Info 'first launch of nvim downloads plugins, treesitter parsers and LSP servers'
+
+# install the plugins now (vim.pack, pinned by nvim-pack-lock.json) instead of on the first start
+if (-not (Test-DryRun) -and (Test-Command 'nvim')) {
+    $code = Invoke-Native { & nvim --headless '+qa' }
+    if ($code -ne 0) { Write-Warn 'plugin install reported an error; open nvim to see it' }
+}
+Write-Ok 'Neovim ready (debugger: lldb-dap from LLVM)'

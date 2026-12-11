@@ -1,48 +1,17 @@
-# Master list of Windows packages, as winget ids. Install order per package: winget, then Chocolatey (windows-choco.txt) as the fallback.
+# winget ids, installed by the packages module
 Microsoft.PowerShell
 Microsoft.WindowsTerminal
-Brave.Brave
-Neovim.Neovim
-GNU.Emacs
-Microsoft.VisualStudioCode.Insiders
 Git.Git
 GitHub.cli
+Neovim.Neovim
+# LLVM brings clang, clangd and lldb-dap (the C debugger adapter)
+LLVM.LLVM
+LuaLS.lua-language-server
+OpenJS.NodeJS.LTS
+Python.Python.3.13
+Starship.Starship
 junegunn.fzf
 ajeetdsouza.zoxide
 eza-community.eza
 sharkdp.fd
-sharkdp.bat
 BurntSushi.ripgrep.MSVC
-Fastfetch-cli.Fastfetch
-# C/C++ toolchain (MSVC, clang, Windows SDK, CMake, Ninja, VC runtime) comes from modules/05-buildtools.ps1
-OpenJS.NodeJS.LTS
-Python.Python.3.13
-GoLang.Go
-Rustlang.Rustup
-7zip.7zip
-tree-sitter.tree-sitter-cli
-ast-grep.ast-grep
-Microsoft.Teams
-PuTTY.PuTTY
-
-# virtualization
-Docker.DockerDesktop
-
-# apps (from the dots list)
-VideoLAN.VLC
-Obsidian.Obsidian
-Foxit.FoxitReader
-Microsoft.PowerToys
-RevoUninstaller.RevoUninstaller
-Google.GoogleDrive
-HandBrake.HandBrake
-Anthropic.Claude
-Anthropic.ClaudeCode
-Oracle.JDK.17
-WinSCP.WinSCP
-
-# cli parity with the Linux lists (wget is skipped: its winget hash is stale and cannot be overridden as admin; curl.exe ships with Windows)
-JesseDuffield.lazygit
-jqlang.jq
-Google.PlatformTools
-Starship.Starship

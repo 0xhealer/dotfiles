@@ -5,17 +5,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/../helper/helper.sh"
 require_user
 detect_platform
 
-log_step "Terminal (kitty)"
+# Terminal: ghostty (Kanagawa Wave theme, Maple Mono)
+log_step "Terminal (ghostty)"
 
-if ! has kitty; then
-  log_warn "kitty is not installed"
-fi
-
-link_config "$DOTS_ROOT/configs/kitty" "$HOME/.config/kitty"
-# the ghostty config stays in the repo and is linked, but ghostty itself is no longer installed
-link_config "$DOTS_ROOT/configs/ghostty" "$HOME/.config/ghostty"
-
-is_dry || "$DOTS_ROOT/configs/scripts/font" apply || log_warn "could not apply the saved font"
-
-# Terminator (Ayu Mirage theme); only configured, install it with your package manager if you want it
-link_config "$DOTS_ROOT/configs/terminator" "$HOME/.config/terminator"
+has ghostty || log_warn "ghostty is not installed (on Kali it is only in newer repositories)"
+link_config "$DOTS_ROOT/configs/ghostty/config" "$HOME/.config/ghostty/config"

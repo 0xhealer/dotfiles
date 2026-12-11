@@ -1,0 +1,13 @@
+# niri with Noctalia (desktop step, CachyOS / Arch)
+niri
+xwayland-satellite
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+gnome-keyring
+wl-clipboard
+noctalia
+quickshell
+fuzzel
+brightnessctl
+playerctl
+thunar
