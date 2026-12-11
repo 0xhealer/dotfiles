@@ -1,13 +1,12 @@
----@type vim.lsp.Config
 return {
   cmd = { 'lua-language-server' },
   filetypes = { 'lua' },
-  root_markers = { '.luarc.json', '.stylua.toml', '.git' },
+  root_markers = { '.luarc.json', '.stylua.toml', 'stylua.toml', '.git' },
   settings = {
     Lua = {
       runtime = { version = 'LuaJIT' },
-      -- Make the server aware of Neovim's runtime files, so `vim.*` is known
       workspace = { library = { vim.env.VIMRUNTIME }, checkThirdParty = false },
+      format = { defaultConfig = { indent_style = 'space', indent_size = '2', quote_style = 'single' } },
     },
   },
 }
