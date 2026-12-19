@@ -6,51 +6,34 @@
 
 # dotfiles
 
-Minimal configs for CachyOS/Arch, Fedora, Kali and Windows: fish or PowerShell, starship, tmux, ghostty or Windows Terminal, Neovim, and the niri desktop with Noctalia. Kanagawa Wave and Maple Mono throughout.
+NixOS with niri and Noctalia: fish, starship, tmux, ghostty and Neovim, Kanagawa Wave and Maple Mono throughout. Also installs Helium, Claude Desktop, Spotify with Spicetify, Inkdrop (Flathub) and Docker.
 
-> Built around my own machines. Read a step before you run it and start with a dry run. The installer installs packages, writes into `$HOME` (anything it replaces is moved to `~/.dotfiles-backup`) and uses sudo for packages and the login shell. No warranty, see [LICENSE](LICENSE).
+> Built around my own machine. Read `nix/configuration.nix` before you rebuild. No warranty, see [LICENSE](LICENSE).
 
 ## Install
 
-Linux (as your normal user):
+On an installed NixOS, as your normal user (the one you created in the installer):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/0xhealer/dotfiles/main/bootstrap.sh | bash
-# or, from a clone:
-./dots --dry-run          # see what it would do
-./dots                    # everything
-./dots shell neovim       # only these steps
-./dots --preset cli       # no desktop
+nix-shell -p git --run 'git clone https://github.com/0xhealer/dotfiles ~/.dotfiles'
+~/.dotfiles/nix/install.sh
 ```
 
-Windows (PowerShell, not as administrator):
+It asks for the sudo password once, then runs on its own:
 
-```powershell
-irm https://raw.githubusercontent.com/0xhealer/dotfiles/main/bootstrap.ps1 | iex
-# or, from a clone:
-.\dots.cmd -DryRun
-.\dots.cmd shell neovim
-.\dots.cmd -Preset editor
-```
+1. writes your user and hostname into `nix/host.nix` (override with `USER_NAME=` / `HOST_NAME=`), and copies `hardware-configuration.nix` and `system.stateVersion` from `/etc/nixos`;
+2. `nixos-rebuild switch --flake .#<host>`;
+3. copies `configs/` into `$HOME`. Anything it replaces is moved to `~/.dotfiles-backup/<time>`.
 
-## What runs
+Reboot and log in to niri. Inkdrop installs from Flathub on the first boot with a network. Later changes: edit `nix/configuration.nix`, then `sudo nixos-rebuild switch --flake ~/.dotfiles#<host>`.
 
-| Linux step (`functions/`) | Windows module (`modules/`) | Does |
-|---|---|---|
-| `packages` | `packages` | system packages from `packages/<distro>.txt` or `packages/windows.txt` (winget) |
-| `fonts` | `fonts` | Maple Mono NF and Symbols Nerd Font from `assets/fonts` |
-| `shell` | `shell` | fish (login shell) or the PowerShell 7 profile, starship, tmux, git |
-| `terminal` | `terminal` | ghostty or Windows Terminal |
-| `neovim` | `neovim` | Neovim 0.13+ (release build if the distro's is older), language servers, config, plugins |
-| `desktop` | | niri, Noctalia and fuzzel on CachyOS and Fedora (skipped on Kali) |
-
-Presets (`presets.conf`): `full` (everything), `cli` (Linux without the desktop) and `editor` (configs only, no packages).
+Not in nixpkgs: Helium, Claude Desktop and Spicetify come from community flakes ([helium-nix](https://github.com/AlvaroParker/helium-nix), [claude-desktop-debian](https://github.com/aaddrick/claude-desktop-debian), [spicetify-nix](https://github.com/Gerg-L/spicetify-nix)); Docker Engine replaces Docker Desktop.
 
 ## Neovim
 
 `configs/nvim` is about 400 lines on Neovim 0.13's built-in plugin manager (`vim.pack`), LSP, completion, commenting, multicursor and directory browser, plus six plugins: kanagawa, telescope (with plenary), gitsigns, nvim-dap and nvim-dap-view. Plugins install on the first start and are pinned in `nvim-pack-lock.json` (update with `:lua vim.pack.update()`).
 
-Language servers start when installed: clangd (C), lua-language-server, typescript-language-server and basedpyright. The installer adds them. Formatting runs on save through the language server (clangd uses your `.clang-format`).
+Language servers start when installed: clangd (C), lua-language-server, typescript-language-server and basedpyright. The flake installs them. Formatting runs on save through the language server (clangd uses your `.clang-format`).
 
 | Keys | Action |
 |---|---|
@@ -67,21 +50,19 @@ Language servers start when installed: clangd (C), lua-language-server, typescri
 | `]h` / `[h`, `Space gp` / `gs` / `gr` / `gb` | git hunks: next/previous, preview, stage, reset, blame |
 | `Shift+H` / `Shift+L`, `ss` / `sv`, `sh` `sj` `sk` `sl` | buffers, splits, move between windows |
 
-Debugging C: build with `-g -O0`, press `F5` and give the program path. It uses gdb 14+ (`gdb -i dap`) on Linux and `lldb-dap` from LLVM on Windows.
+Debugging C: build with `-g -O0`, press `F5` and give the program path. It uses gdb 14+ (`gdb -i dap`) (`lldb-dap` is installed too).
 
 ## Layout
 
 ```
-dots, dots.cmd, dots.ps1     the installers (Linux, Windows)
-bootstrap.sh, bootstrap.ps1  one-line installs
-presets.conf                 presets for both
-functions/                   Linux steps        modules/   Windows modules
-helper/                      shared functions   packages/  package lists
-configs/                     fish  fuzzel  ghostty  git  niri  noctalia  nvim  powershell  starship  tmux  windows-terminal
-assets/fonts/                Maple Mono NF, Symbols Nerd Font
+flake.nix                 inputs and the system
+nix/configuration.nix     packages, services, desktop
+nix/host.nix              user and hostname (filled in by install.sh)
+nix/install.sh            unattended install
+configs/                  fish  fuzzel  ghostty  git  niri  noctalia  nvim  starship  tmux
 ```
 
-Machine-only settings stay out of git: `~/.config/fish/local.fish`, `local.ps1` next to the PowerShell profile, and `~/.gitconfig.local`.
+Machine-only settings stay out of git: `~/.config/fish/local.fish` and `~/.gitconfig.local` (your git name and email go there).
 
 ## Credits
 
