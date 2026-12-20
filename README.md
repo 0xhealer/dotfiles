@@ -19,11 +19,13 @@ nix-shell -p git --run 'git clone https://github.com/0xhealer/dotfiles ~/.dotfil
 ~/.dotfiles/nix/install.sh
 ```
 
-It asks for the sudo password once, then runs on its own:
+It asks for the username and hostname (Enter keeps the current ones), a password if that user does not exist yet, and the sudo password. Then it runs on its own:
 
-1. writes your user and hostname into `nix/host.nix` (override with `USER_NAME=` / `HOST_NAME=`), and copies `hardware-configuration.nix` and `system.stateVersion` from `/etc/nixos`;
-2. `nixos-rebuild switch --flake .#<host>`;
-3. copies `configs/` into `$HOME`. Anything it replaces is moved to `~/.dotfiles-backup/<time>`.
+1. writes the username and hostname into `nix/host.nix`, which the flake and `nix/configuration.nix` read, and copies `hardware-configuration.nix` and `system.stateVersion` from `/etc/nixos`;
+2. `nixos-rebuild switch --flake .#<host>`, then sets the new user's password if there is one;
+3. copies `configs/` into that user's home. Anything it replaces is moved to `~/.dotfiles-backup/<time>`.
+
+`USER_NAME=alice HOST_NAME=laptop nix/install.sh` skips the two questions.
 
 Reboot and log in to niri. Inkdrop installs from Flathub on the first boot with a network. Later changes: edit `nix/configuration.nix`, then `sudo nixos-rebuild switch --flake ~/.dotfiles#<host>`.
 
@@ -57,7 +59,7 @@ Debugging C: build with `-g -O0`, press `F5` and give the program path. It uses 
 ```
 flake.nix                 inputs and the system
 nix/configuration.nix     packages, services, desktop
-nix/host.nix              user and hostname (filled in by install.sh)
+nix/host.nix              username and hostname (written by install.sh)
 nix/install.sh            unattended install
 configs/                  fish  fuzzel  ghostty  git  niri  noctalia  nvim  starship  tmux
 ```
