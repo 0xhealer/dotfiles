@@ -1,0 +1,72 @@
+name: Clean up merged PR branch
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository && github.repository_owner == '0xhealer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete only the unchanged merged head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cd "$work"
+          git init -q
+          set -- "$GITHUB_REPOSITORY" "$PR_NUMBER" "$HEAD_SHA" --delete
+          repo=${1:?expected owner/repo}
+          number=${2:?expected PR number}
+          sha=${3:?expected merged head SHA}
+          mode=${4:---dry-run}
+          [[ $repo =~ ^0xhealer/[A-Za-z0-9_.-]+$ && $number =~ ^[1-9][0-9]*$ && $sha =~ ^[0-9a-f]{40}$ ]] || exit 2
+          [[ $mode == --dry-run || $mode == --delete ]] || exit 2
+
+          skip() { printf 'Skipped: %s\n' "$1"; exit 0; }
+          api() { gh api --hostname github.com "repos/$repo/$1"; }
+
+          pr=$(api "pulls/$number")
+          jq -e --arg repo "$repo" --arg sha "$sha" '
+            .merged == true and .state == "closed" and .merged_at != null and
+            .base.repo.full_name == $repo and .base.ref == "main" and
+            .head.repo.full_name == $repo and .head.sha == $sha
+          ' <<<"$pr" >/dev/null || skip 'unconfirmed merge, changed head or fork'
+          branch=$(jq -er '.head.ref' <<<"$pr")
+          git check-ref-format "refs/heads/$branch" || exit 2
+          default=$(gh api --hostname github.com "repos/$repo" --jq .default_branch)
+          [[ -n $default && $default != null && $branch != "$default" ]] || skip 'default or unknown branch'
+          case "${branch,,}" in
+            main|master|dev|develop|development|staging|production|prod|release|release/*|gh-pages|trunk|stable|hotfix|deploy|next) skip 'reserved branch' ;;
+          esac
+
+          related=$(gh api --hostname github.com --paginate "repos/$repo/pulls?state=open&per_page=100" |
+            jq -s --arg repo "$repo" --arg branch "$branch" '
+              [ .[][] | select(.base.ref == $branch or (.head.ref == $branch and (.head.repo.full_name == $repo or .head.repo == null))) ] | length')
+          [[ $related == 0 ]] || skip 'another PR depends on this branch'
+          ref=refs/heads/$branch
+          remote="https://github.com/$repo.git"
+          export GIT_TERMINAL_PROMPT=0
+          remote_git() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
+          current=$(remote_git ls-remote --refs "$remote" "$ref")
+          [[ -n $current ]] || skip 'already absent'
+          [[ $current == "$sha"$'\t'"$ref" ]] || skip 'new commits or ambiguous ref'
+          encoded=$(jq -rn --arg name "$branch" '$name|@uri')
+          metadata=$(api "branches/$encoded")
+          jq -e --arg sha "$sha" --arg branch "$branch" '
+            .protected == false and .name == $branch and .commit.sha == $sha
+          ' <<<"$metadata" >/dev/null || skip 'protected or changed branch'
+          printf 'Eligible: %s %s at %s\n' "$repo" "$ref" "$sha"
+          [[ $mode == --delete ]] || exit 0
+          remote_git push --force-with-lease="$ref:$sha" "$remote" ":$ref"
+          remaining=$(remote_git ls-remote --refs "$remote" "$ref")
+          [[ -z $remaining ]] || { echo 'Deletion not verified' >&2; exit 1; }
+          printf 'Verified deletion of %s\n' "$ref"
