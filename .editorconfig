@@ -11,7 +11,7 @@ indent_size = 4
 [*.{json,jsonc,yml,yaml,toml}]
 indent_size = 2
 
-[*.{lua}]
+[*.lua]
 indent_size = 2
 
 [*.{ps1,psm1,psd1}]
@@ -28,3 +28,9 @@ end_of_line = crlf
 
 [*.sh]
 indent_size = 2
+
+[*.nix]
+indent_size = 2
+
+[configs/noctalia/dotfiles.toml]
+indent_size = 4
